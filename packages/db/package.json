@@ -1,0 +1,10 @@
+{
+  "name": "@k12-erp/db",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "migrate": "psql \"$DIRECT_DATABASE_URL\" -v ON_ERROR_STOP=1 -f migrations/001_core_rls.sql",
+    "test:rls": "pg_prove -d \"$DIRECT_DATABASE_URL\" tests/*.sql",
+    "types:gen": "supabase gen types typescript --db-url \"$DIRECT_DATABASE_URL\" --schema public > src/database.types.ts"
+  }
+}

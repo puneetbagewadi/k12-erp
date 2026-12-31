@@ -1,0 +1,620 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student 360 Directory &amp; TC Clearance — Bengaluru K-12 Trust</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#E9EEF5',
+        'surface': '#EFF3F9',
+        'surface-recessed': '#E2E8F2',
+        'surface-hover': '#F4F7FC',
+        'on-surface': '#171C21',
+        'on-surface-muted': '#42474D',
+        'on-surface-subtle': '#595F65',
+        'border': '#D6DFEC',
+        'border-strong': '#C2C7CE',
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#05297A',
+        'secondary': '#0F766E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CCFBF1',
+        'on-secondary-container': '#003733',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003916',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#532200',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Restrained Neumorphism (Soft-UI) Elevation Tokens */
+    .neu-raised {
+      box-shadow: -5px -5px 12px rgba(255, 255, 255, 0.85), 5px 5px 14px rgba(148, 163, 184, 0.30);
+    }
+    .neu-raised-sm {
+      box-shadow: -3px -3px 7px rgba(255, 255, 255, 0.85), 3px 3px 8px rgba(148, 163, 184, 0.28);
+    }
+    .neu-recessed {
+      box-shadow: inset 3px 3px 6px rgba(148, 163, 184, 0.32), inset -3px -3px 6px rgba(255, 255, 255, 0.80);
+    }
+    .neu-btn-primary {
+      box-shadow: -2px -2px 6px rgba(255, 255, 255, 0.65), 3px 3px 8px rgba(30, 58, 138, 0.28);
+    }
+    .neu-btn-primary:active:not(:disabled) {
+      box-shadow: inset 2px 2px 5px rgba(5, 41, 122, 0.45);
+    }
+    .neu-btn-tactile {
+      box-shadow: -3px -3px 7px rgba(255, 255, 255, 0.85), 3px 3px 8px rgba(148, 163, 184, 0.28);
+    }
+    .neu-btn-tactile:active:not(:disabled) {
+      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.35), inset -2px -2px 5px rgba(255, 255, 255, 0.8);
+    }
+    .neu-row-hover:hover {
+      box-shadow: -2px -2px 6px rgba(255, 255, 255, 0.75), 2px 2px 6px rgba(148, 163, 184, 0.20);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Navigation Rail (240px, collapsible) -->
+    <aside id="sidebar-rail" class="w-60 shrink-0 min-h-[1024px] bg-surface border-r border-border flex flex-col justify-between p-gutter-md transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand / Trust Identity -->
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs pt-1">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0 neu-btn-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance</span>
+            </div>
+            <div class="sidebar-label min-w-0">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight">Bengaluru K-12</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Trust ERP &amp; HRMS</p>
+            </div>
+          </div>
+          <button id="sidebar-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Collapse navigation rail" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface text-on-surface-muted border border-border neu-btn-tactile hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+            <span id="sidebar-toggle-icon" class="material-symbols-outlined text-title-md">dock_to_right</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation (Student Directory Active) -->
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-1.5">
+          <a href="../command-overview/MultiCampusCommandOverview.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Command Overview</span>
+          </a>
+          <a href="../admissions-crm/AdmissionsCRMPipeline.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Admissions CRM</span>
+          </a>
+          <a href="#students" aria-current="page" class="flex items-center gap-gutter-md px-3 py-2.5 rounded bg-surface-recessed text-primary border border-border neu-recessed transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Student Directory</span>
+          </a>
+          <a href="../fee-treasury/FeeTreasuryTallyReconciliation.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Fee &amp; Razorpay Ledger</span>
+          </a>
+          <a href="../hrms-payroll/HRMSPayrollConsole.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Staff HRMS &amp; Payroll</span>
+          </a>
+          <a href="../timetable-substitution/TimetableSubstitution.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">event_repeat</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Substitution Grid</span>
+          </a>
+          <a href="../campus-operations/CampusOperationsSafety.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">directions_bus</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Campus Ops &amp; Safety</span>
+          </a>
+          <a href="../fee-treasury/FeeTreasuryTallyReconciliation.html" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">sync_alt</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">TallyPrime Sync</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="sidebar-label inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-warning-container text-on-warning-container border border-border tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">3</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Executive Profile Card -->
+      <div class="bg-surface-recessed border border-border rounded p-gutter-sm neu-recessed flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 font-label text-label-md font-semibold">
+          MI
+        </div>
+        <div class="sidebar-label min-w-0">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Meenakshi Iyer</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Trust CFO • STF-0001</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Compact Top Utility Bar (Identical Shell) -->
+      <header class="bg-surface border-b border-border px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <!-- Campus / Tenant Switcher -->
+          <div class="flex items-center gap-gutter-xs bg-surface-recessed border border-border rounded-sm px-2.5 py-1.5 neu-recessed">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">apartment</span>
+            <label for="campus-switcher" class="sr-only">Campus or Tenant Switcher</label>
+            <select id="campus-switcher" class="bg-transparent border-0 p-0 pr-6 font-label text-label-md text-on-surface focus:ring-0 cursor-pointer">
+              <option value="campus-b" selected>Whitefield Campus B</option>
+              <option value="trust-hq">Trust HQ (All 4 Campuses)</option>
+              <option value="campus-a">Indiranagar Campus A</option>
+              <option value="campus-c">Jayanagar Campus C</option>
+              <option value="campus-d">Yelahanka Campus D</option>
+            </select>
+          </div>
+
+          <!-- Academic Year Pill -->
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-border neu-raised-sm font-label text-label-md text-primary tabular-nums">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_today</span>
+            <span data-design-text-token="label-md">AY 2026–27</span>
+          </span>
+
+          <!-- Role Switcher -->
+          <div class="flex items-center gap-gutter-xs bg-surface border border-border rounded-sm px-2.5 py-1.5 neu-raised-sm">
+            <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">admin_panel_settings</span>
+            <label for="role-switcher" class="font-label text-label-sm text-on-surface-subtle">Role:</label>
+            <select id="role-switcher" class="bg-transparent border-0 p-0 pr-6 font-label text-label-md text-on-surface focus:ring-0 cursor-pointer">
+              <option value="bursar" selected>Bursar</option>
+              <option value="cfo">CFO</option>
+              <option value="principal">Principal</option>
+              <option value="coordinator">Coordinator</option>
+              <option value="teacher">Teacher</option>
+              <option value="parent">Parent</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-on-surface-subtle text-title-md absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <label for="global-search" class="sr-only">Global search across students, staff, and journals</label>
+            <input id="global-search" type="search" placeholder="Search Student ID, Staff ID, #JRN..." class="w-72 pl-9 pr-3 py-1.5 rounded-sm bg-surface-recessed border border-border neu-recessed font-body text-body-sm text-on-surface placeholder:text-on-surface-subtle focus:outline-none focus:ring-2 focus:ring-primary">
+          </div>
+
+          <button type="button" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-warning-container text-on-warning-container border border-border neu-btn-tactile hover:bg-surface-hover transition-colors duration-state-change">
+            <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Sync: 3 Queued</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace + Right-Side TC Clearance Drawer -->
+      <div class="flex-1 flex flex-col xl:flex-row min-w-0">
+
+        <!-- Left / Center: Student 360 Directory -->
+        <main class="flex-1 min-w-0 p-page-margin flex flex-col gap-gutter-lg">
+
+          <!-- Page Header -->
+          <section class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+                Student 360 Directory &amp; Admissions
+              </h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted mt-0.5">
+                Unified SIS records, fee ledger standing, and Transfer Certificate (TC) clearance gates
+              </p>
+            </div>
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-primary text-on-primary border border-primary neu-btn-primary hover:bg-on-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">New Admission</span>
+            </button>
+          </section>
+
+          <!-- Filter Bar & Quick Summary -->
+          <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div role="tablist" aria-label="Student directory filter" class="inline-flex items-center gap-1 p-1 rounded bg-surface-recessed border border-border neu-recessed">
+              <button type="button" role="tab" aria-selected="true" class="px-3 py-1 rounded-sm bg-surface text-primary border border-border neu-raised-sm font-label text-label-md tabular-nums">TC Queue (18)</button>
+              <button type="button" role="tab" aria-selected="false" class="px-3 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md tabular-nums">All Active (12,480)</button>
+              <button type="button" role="tab" aria-selected="false" class="px-3 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md tabular-nums">Admissions (42)</button>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <span class="px-3 py-1 rounded-full bg-danger-container text-on-danger-container border border-border font-label text-label-sm tabular-nums">12 TC Holds</span>
+              <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container border border-border font-label text-label-sm tabular-nums">6 Cleared</span>
+            </div>
+          </section>
+
+          <!-- Student 360 Directory Table -->
+          <section aria-label="Student Directory Table" class="bg-surface border border-border rounded-md neu-raised overflow-hidden">
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-recessed border-b border-border">
+                  <tr>
+                    <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-muted">
+                      <span data-design-text-token="label-md">Student &amp; ID</span>
+                    </th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">
+                      <span data-design-text-token="label-md">Grade &amp; Campus</span>
+                    </th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted text-right">
+                      <span data-design-text-token="label-md">Fee Balance</span>
+                    </th>
+                    <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-muted">
+                      <span data-design-text-token="label-md">TC Clearance Status</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border">
+                  <!-- Selected Row: Aarav Deshmukh -->
+                  <tr aria-selected="true" class="bg-primary-container cursor-pointer">
+                    <td class="px-gutter-lg py-3.5">
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-primary-container">Aarav Deshmukh</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container tabular-nums">STU-BLR-4082 • Guardian: S. Deshmukh</p>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary-container">Grade 10-B</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container">Whitefield Campus B</p>
+                    </td>
+                    <td class="px-4 py-3.5 text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-danger-container font-semibold">₹18,500</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-danger-container text-on-danger-container border border-border whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-danger" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">TC Hold (2)</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-surface-hover neu-row-hover transition-colors duration-state-change cursor-pointer">
+                    <td class="px-gutter-lg py-3.5">
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Kabir Verma</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">STU-BLR-3910 • Guardian: N. Verma</p>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Grade 12-A</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Jayanagar Campus C</p>
+                    </td>
+                    <td class="px-4 py-3.5 text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">₹0</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container border border-border whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Cleared</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-surface-hover neu-row-hover transition-colors duration-state-change cursor-pointer">
+                    <td class="px-gutter-lg py-3.5">
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Diya Sharma</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">STU-BLR-4109 • Guardian: R. Sharma</p>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Grade 7-C</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Indiranagar Campus A</p>
+                    </td>
+                    <td class="px-4 py-3.5 text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">₹6,200</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container border border-border whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Fee Pending</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-surface-hover neu-row-hover transition-colors duration-state-change cursor-pointer">
+                    <td class="px-gutter-lg py-3.5">
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Anvi Nair</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">STU-BLR-4215 • Guardian: P. Nair</p>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Grade 9-A</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Yelahanka Campus D</p>
+                    </td>
+                    <td class="px-4 py-3.5 text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">₹0</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container border border-border whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Cleared</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-surface-hover neu-row-hover transition-colors duration-state-change cursor-pointer">
+                    <td class="px-gutter-lg py-3.5">
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Rohan Kulkarni</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">STU-BLR-4302 • Guardian: A. Kulkarni</p>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Grade 11-B</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Whitefield Campus B</p>
+                    </td>
+                    <td class="px-4 py-3.5 text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-danger-container font-semibold">₹24,000</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-danger-container text-on-danger-container border border-border whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-danger" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Hostel Hold</span>
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </main>
+
+        <!-- Right-Side Transfer Certificate (TC) Clearance Drawer -->
+        <aside aria-label="Transfer Certificate Clearance Drawer" class="w-full xl:w-[400px] shrink-0 bg-surface border-t xl:border-t-0 xl:border-l border-border p-gutter-lg flex flex-col justify-between gap-gutter-lg neu-raised">
+          <div class="flex flex-col gap-gutter-md">
+            <!-- Drawer Header -->
+            <header class="flex items-start justify-between gap-gutter-sm pb-gutter-md border-b border-border">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container border border-border font-label text-label-sm tabular-nums">TC Request #TC-2026-0194</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mt-1.5">Aarav Deshmukh</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">STU-BLR-4082 • Grade 10-B • Campus B</p>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-danger-container text-on-danger-container border border-border font-label text-label-sm whitespace-nowrap">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+                <span>Blocked</span>
+              </span>
+            </header>
+
+            <!-- 3 Clearance Status Checks: Library, Hostel, Fee Ledger -->
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Departmental Clearance Checks</h3>
+
+              <!-- 1. Library Clearance -->
+              <div class="bg-surface-recessed border border-border rounded p-gutter-md neu-recessed flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-danger text-title-md" aria-hidden="true">menu_book</span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Library</span>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-danger-container text-on-danger-container border border-border font-label text-label-sm">Hold</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">
+                  2 overdue volumes (Physics Vol. 2, Math Ref.) • Fine: ₹350
+                </p>
+              </div>
+
+              <!-- 2. Hostel Clearance -->
+              <div class="bg-surface-recessed border border-border rounded p-gutter-md neu-recessed flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">bed</span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Hostel</span>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container border border-border font-label text-label-sm">Cleared</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  Day Scholar • No hostel asset or mess dues
+                </p>
+              </div>
+
+              <!-- 3. Fee Ledger Clearance -->
+              <div class="bg-surface-recessed border border-border rounded p-gutter-md neu-recessed flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-danger text-title-md" aria-hidden="true">receipt_long</span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Fee Ledger</span>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-danger-container text-on-danger-container border border-border font-label text-label-sm">Hold</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">
+                  ₹18,500 Term 2 Tuition &amp; Transport Balance due
+                </p>
+              </div>
+            </div>
+
+            <!-- Dual-Approval Waiver Toggle -->
+            <div class="bg-surface border border-border rounded-md p-gutter-md neu-raised-sm flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Dual-Approval Waiver</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Requires Principal + Trust CFO sign-off</p>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input id="waiver-toggle" type="checkbox" class="sr-only peer">
+                  <div class="w-11 h-6 bg-surface-recessed border border-border rounded-full neu-recessed peer peer-checked:bg-primary transition-colors duration-state-change after:content-[&#39;&#39;] after:absolute after:top-0.5 after:left-0.5 after:bg-surface after:border after:border-border after:rounded-full after:h-5 after:w-5 after:transition-transform peer-checked:after:translate-x-5"></div>
+                  <span class="sr-only">Enable Dual-Approval Waiver</span>
+                </label>
+              </div>
+
+              <div class="flex flex-col gap-1.5 pt-1 border-t border-border">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">1. Principal (R. Kulkarni)</span>
+                  <span id="approval-1-badge" class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Pending</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">2. Trust CFO (Meenakshi Iyer)</span>
+                  <span id="approval-2-badge" class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Pending</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Locked TC Action Button -->
+          <div class="flex flex-col gap-2">
+            <button id="tc-issue-btn" data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface-recessed text-on-surface-muted border border-border neu-recessed cursor-not-allowed transition-colors duration-state-change">
+              <span id="tc-issue-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+              <span id="tc-issue-label" data-design-text-token="label-lg" class="font-label text-label-lg">Generate &amp; Issue TC (Locked)</span>
+            </button>
+            <p id="tc-helper-text" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle text-center">
+              Resolve Library &amp; Fee holds or enable Dual-Approval Waiver
+            </p>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('sidebar-toggle');
+      const sidebar = document.getElementById('sidebar-rail');
+      const toggleIcon = document.getElementById('sidebar-toggle-icon');
+      const labels = document.querySelectorAll('.sidebar-label');
+      let collapsed = false;
+
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', function () {
+          collapsed = !collapsed;
+          if (collapsed) {
+            sidebar.classList.remove('w-60');
+            sidebar.classList.add('w-20');
+            toggleIcon.textContent = 'dock_to_left';
+            labels.forEach(function (el) { el.classList.add('hidden'); });
+          } else {
+            sidebar.classList.remove('w-20');
+            sidebar.classList.add('w-60');
+            toggleIcon.textContent = 'dock_to_right';
+            labels.forEach(function (el) { el.classList.remove('hidden'); });
+          }
+        });
+      }
+
+      const waiverToggle = document.getElementById('waiver-toggle');
+      const badge1 = document.getElementById('approval-1-badge');
+      const badge2 = document.getElementById('approval-2-badge');
+      const tcBtn = document.getElementById('tc-issue-btn');
+      const tcIcon = document.getElementById('tc-issue-icon');
+      const tcLabel = document.getElementById('tc-issue-label');
+      const tcHelper = document.getElementById('tc-helper-text');
+
+      if (waiverToggle && tcBtn) {
+        waiverToggle.addEventListener('change', function () {
+          if (waiverToggle.checked) {
+            [badge1, badge2].forEach(function (b) {
+              b.textContent = 'Approved';
+              b.classList.remove('bg-warning-container', 'text-on-warning-container');
+              b.classList.add('bg-success-container', 'text-on-success-container');
+            });
+            tcBtn.disabled = false;
+            tcBtn.classList.remove('bg-surface-recessed', 'text-on-surface-muted', 'border-border', 'neu-recessed', 'cursor-not-allowed');
+            tcBtn.classList.add('bg-primary', 'text-on-primary', 'border-primary', 'neu-btn-primary', 'hover:bg-on-primary-container', 'cursor-pointer');
+            tcIcon.textContent = 'verified';
+            tcLabel.textContent = 'Generate & Issue TC';
+            tcHelper.textContent = 'Dual-approval waiver active • Ready to issue';
+          } else {
+            [badge1, badge2].forEach(function (b) {
+              b.textContent = 'Pending';
+              b.classList.remove('bg-success-container', 'text-on-success-container');
+              b.classList.add('bg-warning-container', 'text-on-warning-container');
+            });
+            tcBtn.disabled = true;
+            tcBtn.classList.add('bg-surface-recessed', 'text-on-surface-muted', 'border-border', 'neu-recessed', 'cursor-not-allowed');
+            tcBtn.classList.remove('bg-primary', 'text-on-primary', 'border-primary', 'neu-btn-primary', 'hover:bg-on-primary-container', 'cursor-pointer');
+            tcIcon.textContent = 'lock';
+            tcLabel.textContent = 'Generate & Issue TC (Locked)';
+            tcHelper.textContent = 'Resolve Library & Fee holds or enable Dual-Approval Waiver';
+          }
+        });
+
+        tcBtn.addEventListener('click', function () {
+          if (!tcBtn.disabled) {
+            tcIcon.textContent = 'check_circle';
+            tcLabel.textContent = 'TC #TC-2026-0194 Issued';
+            tcHelper.textContent = 'Signed PDF archived to Student 360 & Immutable Audit Log';
+            tcBtn.disabled = true;
+            tcBtn.classList.remove('bg-primary', 'border-primary', 'hover:bg-on-primary-container', 'cursor-pointer');
+            tcBtn.classList.add('bg-success', 'border-success', 'cursor-not-allowed');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

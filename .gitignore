@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+.next/
+.expo/
+.turbo/
+
+# Env & secrets
+.env
+.env.local
+.env.*.local
+
+# OS & editor
+.DS_Store
+*.log
+
+# Supabase local temp
+supabase/.branches/
+supabase/.temp/

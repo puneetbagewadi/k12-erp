@@ -1,0 +1,561 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academic-Year HRMS &amp; Payroll Console — Bengaluru K-12 Trust</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#E9EEF5',
+        'surface': '#EFF3F9',
+        'surface-recessed': '#E2E8F2',
+        'surface-hover': '#F4F7FC',
+        'on-surface': '#171C21',
+        'on-surface-muted': '#42474D',
+        'on-surface-subtle': '#595F65',
+        'border': '#D6DFEC',
+        'border-strong': '#C2C7CE',
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#05297A',
+        'secondary': '#0F766E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CCFBF1',
+        'on-secondary-container': '#003733',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003916',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#532200',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .neu-raised {
+      box-shadow: -5px -5px 12px rgba(255, 255, 255, 0.85), 5px 5px 14px rgba(148, 163, 184, 0.30);
+    }
+    .neu-raised-sm {
+      box-shadow: -3px -3px 7px rgba(255, 255, 255, 0.85), 3px 3px 8px rgba(148, 163, 184, 0.28);
+    }
+    .neu-recessed {
+      box-shadow: inset 3px 3px 6px rgba(148, 163, 184, 0.32), inset -3px -3px 6px rgba(255, 255, 255, 0.80);
+    }
+    .neu-btn-primary {
+      box-shadow: -2px -2px 6px rgba(255, 255, 255, 0.65), 3px 3px 8px rgba(30, 58, 138, 0.28);
+    }
+    .neu-btn-tactile {
+      box-shadow: -3px -3px 7px rgba(255, 255, 255, 0.85), 3px 3px 8px rgba(148, 163, 184, 0.28);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Navigation Rail (240px, collapsible) -->
+    <aside id="sidebar-rail" class="w-60 shrink-0 min-h-[1024px] bg-surface border-r border-border flex flex-col justify-between p-gutter-md transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs pt-1">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0 neu-btn-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance</span>
+            </div>
+            <div class="sidebar-label min-w-0">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight">Bengaluru K-12</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Trust ERP &amp; HRMS</p>
+            </div>
+          </div>
+          <button id="sidebar-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Collapse navigation rail" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface text-on-surface-muted border border-border neu-btn-tactile hover:bg-surface-hover shrink-0">
+            <span id="sidebar-toggle-icon" class="material-symbols-outlined text-title-md">dock_to_right</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-1.5">
+          <a href="../command-overview/MultiCampusCommandOverview.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Command Overview</span>
+          </a>
+          <a href="../admissions-crm/AdmissionsCRMPipeline.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Admissions CRM</span>
+          </a>
+          <a href="../student-directory/StudentDirectoryTCClearance.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Student Directory</span>
+          </a>
+          <a href="../fee-treasury/FeeTreasuryTallyReconciliation.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Fee &amp; Razorpay Ledger</span>
+          </a>
+          <a href="#hrms" aria-current="page" class="flex items-center gap-gutter-md px-3 py-2.5 rounded bg-surface-recessed text-primary border border-border neu-recessed transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Staff HRMS &amp; Payroll</span>
+          </a>
+          <a href="../timetable-substitution/TimetableSubstitution.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">event_repeat</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Substitution Grid</span>
+          </a>
+          <a href="../campus-operations/CampusOperationsSafety.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">directions_bus</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Campus Ops &amp; Safety</span>
+          </a>
+          <a href="../fee-treasury/FeeTreasuryTallyReconciliation.html" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">sync_alt</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">TallyPrime Sync</span>
+            </span>
+            <span class="sidebar-label inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-warning-container text-on-warning-container border border-border tabular-nums font-label text-label-sm">3</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="bg-surface-recessed border border-border rounded p-gutter-sm neu-recessed flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 font-label text-label-md font-semibold">MI</div>
+        <div class="sidebar-label min-w-0">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Meenakshi Iyer</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Trust CFO • STF-0001</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Compact Top Utility Bar -->
+      <header class="bg-surface border-b border-border px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-xs bg-surface-recessed border border-border rounded-sm px-2.5 py-1.5 neu-recessed">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">apartment</span>
+            <label for="campus-switcher" class="sr-only">Campus or Tenant Switcher</label>
+            <select id="campus-switcher" class="bg-transparent border-0 p-0 pr-6 font-label text-label-md text-on-surface focus:ring-0 cursor-pointer">
+              <option value="trust-hq" selected>Trust HQ (All 4 Campuses)</option>
+              <option value="campus-a">Indiranagar Campus A</option>
+              <option value="campus-b">Whitefield Campus B</option>
+            </select>
+          </div>
+
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-border neu-raised-sm font-label text-label-md text-primary tabular-nums">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_today</span>
+            <span data-design-text-token="label-md">AY 2026–27</span>
+          </span>
+
+          <div class="flex items-center gap-gutter-xs bg-surface border border-border rounded-sm px-2.5 py-1.5 neu-raised-sm">
+            <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">admin_panel_settings</span>
+            <label for="role-switcher" class="font-label text-label-sm text-on-surface-subtle">Role:</label>
+            <select id="role-switcher" class="bg-transparent border-0 p-0 pr-6 font-label text-label-md text-on-surface focus:ring-0 cursor-pointer">
+              <option value="cfo" selected>CFO</option>
+              <option value="principal">Principal</option>
+              <option value="bursar">Bursar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-on-surface-subtle text-title-md absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search Staff ID, CPD, Payroll..." class="w-72 pl-9 pr-3 py-1.5 rounded-sm bg-surface-recessed border border-border neu-recessed font-body text-body-sm text-on-surface placeholder:text-on-surface-subtle focus:outline-none focus:ring-2 focus:ring-primary">
+          </div>
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-warning-container text-on-warning-container border border-border neu-btn-tactile">
+            <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Sync: 3 Queued</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-page-margin flex flex-col gap-section">
+
+        <!-- Page Header -->
+        <section class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Academic-Year HRMS &amp; Payroll Console</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted mt-0.5">
+              Staff credential vault, NEP 2020 50-hour CPD compliance, split-shift attendance, and Dec 2026 statutory payroll run
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-surface text-on-surface border border-border neu-btn-tactile font-label text-label-md hover:bg-surface-hover">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span>Export PF / ESI Challan</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Top Sub-Tabs -->
+        <nav aria-label="HRMS Modules" class="bg-surface border border-border rounded-md p-1.5 neu-raised-sm flex flex-wrap items-center gap-1.5">
+          <button type="button" data-tab="directory" class="hrms-tab px-3.5 py-2 rounded font-label text-label-md text-on-surface-muted hover:bg-surface-hover transition-colors duration-state-change">Staff Directory &amp; Vault</button>
+          <button type="button" data-tab="splitshift" class="hrms-tab px-3.5 py-2 rounded font-label text-label-md text-on-surface-muted hover:bg-surface-hover transition-colors duration-state-change">Split-Shift Attendance</button>
+          <button type="button" data-tab="cpd" class="hrms-tab px-3.5 py-2 rounded font-label text-label-md text-on-surface-muted hover:bg-surface-hover transition-colors duration-state-change">50-Hr CPD &amp; Appraisals</button>
+          <button type="button" data-tab="payroll" aria-current="page" class="hrms-tab px-3.5 py-2 rounded bg-surface-recessed text-primary border border-border neu-recessed font-label text-label-md font-semibold transition-colors duration-state-change">Academic Payroll Run</button>
+        </nav>
+
+        <!-- Main Split: Left 8-col Staff Payroll & Compliance Table | Right 4-col Payroll Run Control -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left 8-col: Staff Payroll, Credential Expiry & NEP 2020 CPD Table -->
+          <div class="xl:col-span-8 bg-surface border border-border rounded-md neu-raised overflow-hidden">
+            <div class="px-gutter-lg py-gutter-md border-b border-border flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Dec 2026 Academic Payroll Register</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Credential expiry, NEP 2020 50-hr CPD clearance, substitute ECA, and LOP adjustments</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-danger-container text-on-danger-container border border-border font-label text-label-sm tabular-nums">1 Appraisal Block</span>
+                <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container border border-border font-label text-label-sm tabular-nums">842 Staff</span>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-recessed border-b border-border">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-on-surface-muted">Staff ID &amp; Role</th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-sm text-on-surface-muted">Pay Cycle</th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-sm text-on-surface-muted">B.Ed / TET Expiry</th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-sm text-on-surface-muted">NEP 2020 CPD</th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-sm text-on-surface-muted text-right">Sub (+INR)</th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-sm text-on-surface-muted text-right">LOP (-INR)</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-on-surface-muted text-right">Net Pay</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border">
+                  <tr class="hover:bg-surface-hover">
+                    <td class="px-gutter-md py-3.5">
+                      <p class="font-title text-title-md text-on-surface">Karthik M.</p>
+                      <div class="flex items-center gap-1.5 mt-0.5">
+                        <span class="font-label text-label-sm text-on-surface-subtle tabular-nums">STF-1108</span>
+                        <span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary-container font-label text-label-sm">Teaching</span>
+                      </div>
+                    </td>
+                    <td class="px-3 py-3.5">
+                      <span class="font-body text-body-sm text-on-surface">12-Mo Permanent</span>
+                    </td>
+                    <td class="px-3 py-3.5">
+                      <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">Valid • 2028</span>
+                    </td>
+                    <td class="px-3 py-3.5 w-36">
+                      <div class="flex items-center justify-between mb-1">
+                        <span class="font-label text-label-sm text-on-success-container tabular-nums">50/50 hrs</span>
+                      </div>
+                      <div class="w-full h-2 rounded-full bg-surface-recessed border border-border overflow-hidden">
+                        <div class="h-full bg-success rounded-full" style="width: 100%;"></div>
+                      </div>
+                    </td>
+                    <td class="px-3 py-3.5 text-right tabular-nums">
+                      <span class="font-label text-label-sm text-on-success-container">+₹1,350</span>
+                    </td>
+                    <td class="px-3 py-3.5 text-right tabular-nums">
+                      <span class="font-label text-label-sm text-on-surface-subtle">₹0</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 text-right tabular-nums">
+                      <span class="font-title text-title-md text-on-surface">₹68,450</span>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-surface-hover">
+                    <td class="px-gutter-md py-3.5">
+                      <p class="font-title text-title-md text-on-surface">Ananya Rao</p>
+                      <div class="flex items-center gap-1.5 mt-0.5">
+                        <span class="font-label text-label-sm text-on-surface-subtle tabular-nums">STF-1042</span>
+                        <span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary-container font-label text-label-sm">Teaching</span>
+                      </div>
+                    </td>
+                    <td class="px-3 py-3.5">
+                      <span class="font-body text-body-sm text-on-surface">12-Mo Permanent</span>
+                    </td>
+                    <td class="px-3 py-3.5">
+                      <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap">Due in 11d</span>
+                    </td>
+                    <td class="px-3 py-3.5 w-36">
+                      <div class="flex items-center justify-between mb-1">
+                        <span class="font-label text-label-sm text-on-surface tabular-nums">42/50 hrs</span>
+                        <span class="material-symbols-outlined text-danger text-body-md" title="CPD Clearance Block" aria-label="CPD Clearance Block">block</span>
+                      </div>
+                      <div class="w-full h-2 rounded-full bg-surface-recessed border border-border overflow-hidden">
+                        <div class="h-full bg-danger rounded-full" style="width: 84%;"></div>
+                      </div>
+                    </td>
+                    <td class="px-3 py-3.5 text-right tabular-nums">
+                      <span class="font-label text-label-sm text-on-surface-subtle">₹0</span>
+                    </td>
+                    <td class="px-3 py-3.5 text-right tabular-nums">
+                      <span class="font-label text-label-sm text-on-surface-subtle">₹0</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 text-right tabular-nums">
+                      <span class="font-title text-title-md text-on-surface">₹58,200</span>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-surface-hover">
+                    <td class="px-gutter-md py-3.5">
+                      <p class="font-title text-title-md text-on-surface">Suresh T.</p>
+                      <div class="flex items-center gap-1.5 mt-0.5">
+                        <span class="font-label text-label-sm text-on-surface-subtle tabular-nums">STF-1062</span>
+                        <span class="px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-sm">Non-Teaching</span>
+                      </div>
+                    </td>
+                    <td class="px-3 py-3.5">
+                      <span class="font-body text-body-sm text-on-surface">9-Mo Contract</span>
+                    </td>
+                    <td class="px-3 py-3.5">
+                      <span class="px-2 py-0.5 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm whitespace-nowrap">POCSO: 4d</span>
+                    </td>
+                    <td class="px-3 py-3.5 w-36">
+                      <div class="flex items-center justify-between mb-1">
+                        <span class="font-label text-label-sm text-on-warning-container tabular-nums">28/50 hrs</span>
+                      </div>
+                      <div class="w-full h-2 rounded-full bg-surface-recessed border border-border overflow-hidden">
+                        <div class="h-full bg-warning rounded-full" style="width: 56%;"></div>
+                      </div>
+                    </td>
+                    <td class="px-3 py-3.5 text-right tabular-nums">
+                      <span class="font-label text-label-sm text-on-surface-subtle">₹0</span>
+                    </td>
+                    <td class="px-3 py-3.5 text-right tabular-nums">
+                      <span class="font-label text-label-sm text-on-danger-container">1d (-₹1,450)</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 text-right tabular-nums">
+                      <span class="font-title text-title-md text-on-surface">₹36,800</span>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-surface-hover">
+                    <td class="px-gutter-md py-3.5">
+                      <p class="font-title text-title-md text-on-surface">Priya Nair</p>
+                      <div class="flex items-center gap-1.5 mt-0.5">
+                        <span class="font-label text-label-sm text-on-surface-subtle tabular-nums">STF-1204</span>
+                        <span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary-container font-label text-label-sm">Teaching</span>
+                      </div>
+                    </td>
+                    <td class="px-3 py-3.5">
+                      <span class="font-body text-body-sm text-on-surface">12-Mo Permanent</span>
+                    </td>
+                    <td class="px-3 py-3.5">
+                      <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">Valid • 2029</span>
+                    </td>
+                    <td class="px-3 py-3.5 w-36">
+                      <div class="flex items-center justify-between mb-1">
+                        <span class="font-label text-label-sm text-on-success-container tabular-nums">46/50 hrs</span>
+                      </div>
+                      <div class="w-full h-2 rounded-full bg-surface-recessed border border-border overflow-hidden">
+                        <div class="h-full bg-secondary rounded-full" style="width: 92%;"></div>
+                      </div>
+                    </td>
+                    <td class="px-3 py-3.5 text-right tabular-nums">
+                      <span class="font-label text-label-sm text-on-success-container">+₹900</span>
+                    </td>
+                    <td class="px-3 py-3.5 text-right tabular-nums">
+                      <span class="font-label text-label-sm text-on-surface-subtle">₹0</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 text-right tabular-nums">
+                      <span class="font-title text-title-md text-on-surface">₹64,100</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right 4-col: Payroll Run Control Card -->
+          <aside aria-label="Payroll Run Control" class="xl:col-span-4 bg-surface border border-border rounded-md p-gutter-lg neu-raised flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-2 pb-gutter-sm border-b border-border">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-label text-label-sm text-primary tabular-nums">Dec 2026 • #PAY-2026-12</span>
+                  <span id="draft-payroll-badge" class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container border border-border font-label text-label-sm">Draft v2.4</span>
+                </div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mt-1">Payroll Run Control</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Trust-wide statutory &amp; net disbursement</p>
+              </div>
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">account_balance_wallet</span>
+            </header>
+
+            <!-- Net Disbursement Well -->
+            <div id="draft-payroll-card" class="bg-surface-recessed border-2 border-primary rounded p-gutter-md neu-recessed flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-muted">Total Net Disbursement (842 Staff)</span>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">₹1,19,12,450</p>
+              <div class="flex items-center justify-between pt-1.5 border-t border-border tabular-nums">
+                <span class="font-label text-label-sm text-on-success-container">Sub ECA: +₹18,450</span>
+                <span class="font-label text-label-sm text-on-danger-container">LOP: -₹4,360</span>
+              </div>
+            </div>
+
+            <!-- Statutory Compliance Breakdown -->
+            <div class="bg-surface border border-border rounded p-gutter-md neu-raised-sm flex flex-col gap-2">
+              <p class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Statutory Compliance</p>
+              <div class="flex items-center justify-between tabular-nums">
+                <span class="font-body text-body-sm text-on-surface">EPF (₹25k Ceiling)</span>
+                <span class="font-title text-title-md text-on-surface">₹11,42,000</span>
+              </div>
+              <div class="flex items-center justify-between tabular-nums">
+                <span class="font-body text-body-sm text-on-surface">ESIC (3.25% + 0.75%)</span>
+                <span class="font-title text-title-md text-on-surface">₹1,84,200</span>
+              </div>
+              <div class="flex items-center justify-between tabular-nums">
+                <span class="font-body text-body-sm text-on-surface">Karnataka PT (₹200/staff)</span>
+                <span class="font-title text-title-md text-on-surface">₹1,68,400</span>
+              </div>
+              <div class="flex items-center justify-between tabular-nums pt-1.5 border-t border-border">
+                <span class="font-body text-body-sm text-on-surface">TDS (Sec 192)</span>
+                <span class="font-title text-title-md text-on-surface">₹8,92,600</span>
+              </div>
+            </div>
+
+            <!-- Dual-Approval Lock & Disburse Payroll -->
+            <div class="bg-surface-recessed border border-border rounded px-3 py-2 flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm text-on-surface-muted">Dual-Approval: HR Lead ✓</span>
+              <span id="cfo-approval-status" class="font-label text-label-sm text-on-warning-container">CFO Sign-off Pending</span>
+            </div>
+
+            <button id="lock-payroll-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary border border-primary neu-btn-primary font-label text-label-lg hover:bg-on-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+              <span id="lock-payroll-label">Lock &amp; Disburse Payroll</span>
+            </button>
+          </aside>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('sidebar-toggle');
+      const sidebar = document.getElementById('sidebar-rail');
+      const toggleIcon = document.getElementById('sidebar-toggle-icon');
+      const labels = document.querySelectorAll('.sidebar-label');
+      let collapsed = false;
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', function () {
+          collapsed = !collapsed;
+          sidebar.classList.toggle('w-60', !collapsed);
+          sidebar.classList.toggle('w-20', collapsed);
+          toggleIcon.textContent = collapsed ? 'dock_to_left' : 'dock_to_right';
+          labels.forEach(function (el) { el.classList.toggle('hidden', collapsed); });
+        });
+      }
+
+      const tabs = document.querySelectorAll('.hrms-tab');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            t.classList.remove('bg-surface-recessed', 'text-primary', 'border', 'border-border', 'neu-recessed', 'font-semibold');
+            t.classList.add('text-on-surface-muted');
+            t.removeAttribute('aria-current');
+          });
+          tab.classList.remove('text-on-surface-muted');
+          tab.classList.add('bg-surface-recessed', 'text-primary', 'border', 'border-border', 'neu-recessed', 'font-semibold');
+          tab.setAttribute('aria-current', 'page');
+        });
+      });
+
+      const lockBtn = document.getElementById('lock-payroll-btn');
+      const lockLabel = document.getElementById('lock-payroll-label');
+      const draftBadge = document.getElementById('draft-payroll-badge');
+      const draftCard = document.getElementById('draft-payroll-card');
+      const cfoStatus = document.getElementById('cfo-approval-status');
+      if (lockBtn && lockLabel && draftBadge && draftCard) {
+        lockBtn.addEventListener('click', function () {
+          draftBadge.classList.remove('bg-warning-container', 'text-on-warning-container');
+          draftBadge.classList.add('bg-success-container', 'text-on-success-container');
+          draftBadge.textContent = 'Locked v2.4';
+          draftCard.classList.remove('border-2', 'border-primary');
+          draftCard.classList.add('border', 'border-success');
+          if (cfoStatus) {
+            cfoStatus.classList.remove('text-on-warning-container');
+            cfoStatus.classList.add('text-on-success-container');
+            cfoStatus.textContent = 'CFO Approved \u2713';
+          }
+          lockLabel.textContent = 'Locked & Disbursed';
+          lockBtn.disabled = true;
+          lockBtn.classList.remove('bg-primary', 'border-primary');
+          lockBtn.classList.add('bg-success', 'border-success', 'cursor-not-allowed');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

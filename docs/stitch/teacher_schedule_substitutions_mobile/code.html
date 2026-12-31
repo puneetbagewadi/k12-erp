@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Schedule &amp; Substitutions — Bengaluru K-12 Trust</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#E9EEF5',
+        'surface': '#EFF3F9',
+        'surface-recessed': '#E2E8F2',
+        'surface-hover': '#F4F7FC',
+        'on-surface': '#171C21',
+        'on-surface-muted': '#42474D',
+        'on-surface-subtle': '#595F65',
+        'border': '#D6DFEC',
+        'border-strong': '#C2C7CE',
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#05297A',
+        'secondary': '#0F766E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CCFBF1',
+        'on-secondary-container': '#003733',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003916',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#532200',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .neu-raised {
+      box-shadow: -4px -4px 10px rgba(255, 255, 255, 0.85), 4px 4px 10px rgba(148, 163, 184, 0.30);
+    }
+    .neu-recessed {
+      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.32), inset -2px -2px 5px rgba(255, 255, 255, 0.80);
+    }
+    .neu-btn-tactile {
+      box-shadow: -2px -2px 6px rgba(255, 255, 255, 0.85), 2px 2px 6px rgba(148, 163, 184, 0.28);
+    }
+    .neu-btn-tactile:active:not(:disabled) {
+      box-shadow: inset 2px 2px 4px rgba(148, 163, 184, 0.35), inset -2px -2px 4px rgba(255, 255, 255, 0.8);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-canvas flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Mobile Header -->
+    <header class="bg-surface border-b border-border px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+        </div>
+        <div class="min-w-0">
+          <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight">Wed 30 Dec Schedule</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Campus A • AY 2026–27</p>
+        </div>
+      </div>
+
+      <span class="px-2.5 py-1 rounded-full bg-surface-recessed border border-border neu-recessed font-label text-label-sm text-primary whitespace-nowrap">
+        Teacher
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-4 py-4 flex flex-col gap-4">
+
+      <!-- Day Selector Strip -->
+      <section aria-label="Weekday Selector" class="bg-surface border border-border rounded-md p-1.5 neu-raised grid grid-cols-5 gap-1">
+        <button type="button" class="day-tab py-1.5 rounded-sm text-on-surface-muted font-label text-label-sm tabular-nums hover:text-on-surface">Mon 28</button>
+        <button type="button" class="day-tab py-1.5 rounded-sm text-on-surface-muted font-label text-label-sm tabular-nums hover:text-on-surface">Tue 29</button>
+        <button type="button" aria-pressed="true" class="day-tab py-1.5 rounded-sm bg-surface-recessed text-primary border border-border neu-recessed font-label text-label-sm tabular-nums">Wed 30</button>
+        <button type="button" class="day-tab py-1.5 rounded-sm text-on-surface-muted font-label text-label-sm tabular-nums hover:text-on-surface">Thu 31</button>
+        <button type="button" class="day-tab py-1.5 rounded-sm text-on-surface-muted font-label text-label-sm tabular-nums hover:text-on-surface">Fri 01</button>
+      </section>
+
+      <!-- Weekly Workload Cap & Allowance Summary -->
+      <section aria-label="Workload Cap Summary" class="bg-surface border border-border rounded-md p-3.5 neu-raised flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Weekly Workload Cap</p>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">19 / 24 Periods (+1 Sub)</p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container border border-border font-label text-label-sm tabular-nums whitespace-nowrap">+₹450 Sub Pay</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-surface-recessed border border-border overflow-hidden">
+          <div class="h-full bg-secondary rounded-full" style="width: 79%;"></div>
+        </div>
+      </section>
+
+      <!-- Today's Period List -->
+      <section aria-label="Daily Period Timeline" class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Today’s Periods</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">4 Slots</span>
+        </div>
+
+        <!-- P1: Completed -->
+        <article class="bg-surface border border-border rounded p-3 neu-raised flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">P1 • 08:30–09:15 • Rm 204</p>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface mt-0.5">Grade 8-A Roll Call</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">34 Present • 2 Absent • 1 Late</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container border border-border font-label text-label-sm whitespace-nowrap">Completed</span>
+        </article>
+
+        <!-- P2: Assigned Sub Coverage -->
+        <article class="bg-surface border-2 border-primary rounded p-3 neu-raised flex flex-col gap-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">P2 • 09:15–10:00 • Rm 204</p>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface mt-0.5">Grade 8-A Mathematics</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Sub for Ananya Rao (STF-1042)</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container border border-border font-label text-label-sm whitespace-nowrap">Sub Duty</span>
+          </div>
+          <button id="ack-sub-btn" type="button" class="w-full py-1.5 rounded-sm bg-primary text-on-primary border border-primary neu-btn-tactile font-label text-label-sm hover:bg-on-primary-container transition-colors duration-state-change">
+            Acknowledge Sub Assignment
+          </button>
+        </article>
+
+        <!-- P3: Regular Class -->
+        <article class="bg-surface border border-border rounded p-3 neu-raised flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">P3 • 10:15–11:00 • Rm 301</p>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface mt-0.5">Grade 9-B Mathematics</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Quadratic Equations • Unit 4</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-surface-recessed text-on-surface-muted border border-border font-label text-label-sm whitespace-nowrap">Upcoming</span>
+        </article>
+
+        <!-- P4: Free / Prep -->
+        <article class="bg-surface-recessed border border-border rounded p-3 neu-recessed flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">P4 • 11:00–11:45</p>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Prep &amp; NEP CPD Review</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-surface text-on-surface-muted border border-border font-label text-label-sm whitespace-nowrap">Free Slot</span>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Bottom Tab Bar -->
+    <nav aria-label="Mobile Bottom Navigation" class="bg-surface border-t border-border px-3 py-2 grid grid-cols-4 gap-1.5">
+      <a href="../mobile-teacher-attendance/TeacherMorningRollCall.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded text-on-surface-muted hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Roll Call</span>
+      </a>
+      <a href="#schedule" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded bg-surface-recessed text-primary border border-border neu-recessed">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_view_day</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Schedule</span>
+      </a>
+      <a href="../mobile-parent-view/ParentCompanionView.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded text-on-surface-muted hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">family_restroom</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Parent</span>
+      </a>
+      <a href="../mobile-profile/MobileProfileView.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded text-on-surface-muted hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const dayTabs = document.querySelectorAll('.day-tab');
+      dayTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          dayTabs.forEach(function (t) {
+            t.setAttribute('aria-pressed', 'false');
+            t.classList.remove('bg-surface-recessed', 'text-primary', 'border', 'border-border', 'neu-recessed');
+            t.classList.add('text-on-surface-muted');
+          });
+          tab.setAttribute('aria-pressed', 'true');
+          tab.classList.remove('text-on-surface-muted');
+          tab.classList.add('bg-surface-recessed', 'text-primary', 'border', 'border-border', 'neu-recessed');
+        });
+      });
+
+      const ackBtn = document.getElementById('ack-sub-btn');
+      if (ackBtn) {
+        ackBtn.addEventListener('click', function () {
+          ackBtn.textContent = 'Sub Duty Confirmed (+₹450)';
+          ackBtn.disabled = true;
+          ackBtn.classList.remove('bg-primary', 'border-primary');
+          ackBtn.classList.add('bg-success', 'border-success', 'cursor-not-allowed');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

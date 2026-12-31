@@ -1,0 +1,26 @@
+{
+  "entity": "event",
+  "account_id": "acc_REDACTED",
+  "event": "payment.captured",
+  "contains": ["payment"],
+  "event_id": "evt_rzp_mock_suspense_0002",
+  "payload": {
+    "payment": {
+      "entity": {
+        "id": "pay_rzp_mock_suspense_0002",
+        "entity": "payment",
+        "amount": 4800000,
+        "currency": "INR",
+        "status": "captured",
+        "method": "bank_transfer",
+        "notes": {
+          "tenant_id": "12222222-0000-0000-0000-000000000002",
+          "campus_id": "22222222-0000-0000-0000-0000000000a1",
+          "financial_year": "2026-27",
+          "utr": "NEFT-2026-4412"
+        }
+      }
+    }
+  },
+  "created_at": 1798711320
+}

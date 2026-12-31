@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parent Notices &amp; Circulars — Bengaluru K-12 Trust</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#E9EEF5',
+        'surface': '#EFF3F9',
+        'surface-recessed': '#E2E8F2',
+        'surface-hover': '#F4F7FC',
+        'on-surface': '#171C21',
+        'on-surface-muted': '#42474D',
+        'on-surface-subtle': '#595F65',
+        'border': '#D6DFEC',
+        'border-strong': '#C2C7CE',
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#05297A',
+        'secondary': '#0F766E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CCFBF1',
+        'on-secondary-container': '#003733',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003916',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#532200',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .neu-raised {
+      box-shadow: -4px -4px 10px rgba(255, 255, 255, 0.85), 4px 4px 10px rgba(148, 163, 184, 0.30);
+    }
+    .neu-recessed {
+      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.32), inset -2px -2px 5px rgba(255, 255, 255, 0.80);
+    }
+    .neu-btn-tactile {
+      box-shadow: -2px -2px 6px rgba(255, 255, 255, 0.85), 2px 2px 6px rgba(148, 163, 184, 0.28);
+    }
+    .neu-btn-tactile:active:not(:disabled) {
+      box-shadow: inset 2px 2px 4px rgba(148, 163, 184, 0.35), inset -2px -2px 4px rgba(255, 255, 255, 0.8);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-canvas flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="bg-surface border-b border-border px-3.5 py-2.5 flex items-center justify-between gap-2 sticky top-0 z-20">
+      <div class="min-w-0">
+        <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Notices &amp; Circulars</h1>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums truncate">Aarav Deshmukh • Grade 8-B • Campus A</p>
+      </div>
+
+      <span id="unread-badge" class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container border border-border font-label text-label-sm tabular-nums whitespace-nowrap shrink-0">
+        2 Unread
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-3.5 py-3.5 flex flex-col gap-3.5">
+
+      <!-- Category Filter Pills -->
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5" role="tablist" aria-label="Notice Categories">
+        <button type="button" data-filter="all" class="filter-pill px-3 py-1.5 rounded-full bg-surface-recessed text-primary border border-border neu-recessed font-label text-label-sm whitespace-nowrap shrink-0">
+          All (4)
+        </button>
+        <button type="button" data-filter="circular" class="filter-pill px-3 py-1.5 rounded-full bg-surface text-on-surface-muted border border-border neu-btn-tactile font-label text-label-sm whitespace-nowrap shrink-0">
+          Circulars
+        </button>
+        <button type="button" data-filter="event" class="filter-pill px-3 py-1.5 rounded-full bg-surface text-on-surface-muted border border-border neu-btn-tactile font-label text-label-sm whitespace-nowrap shrink-0">
+          Events
+        </button>
+        <button type="button" data-filter="transport" class="filter-pill px-3 py-1.5 rounded-full bg-surface text-on-surface-muted border border-border neu-btn-tactile font-label text-label-sm whitespace-nowrap shrink-0">
+          Transport
+        </button>
+      </div>
+
+      <!-- Circulars Feed -->
+      <section aria-label="School Circulars" class="flex flex-col gap-3">
+
+        <!-- Notice 1 -->
+        <article data-category="event" class="notice-card bg-surface border border-border rounded-md p-3.5 neu-raised flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container border border-border font-label text-label-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+              Event • 18 Jan
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Today, 09:10 AM</span>
+          </div>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Annual Science Expo 2027</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+            Parent entry passes open at 09:00 AM in the Auditorium &amp; STEM Wing. Grade 8 projects are in Hall B.
+          </p>
+          <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-border">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Principal’s Office</span>
+            <button type="button" data-ack-btn class="px-3 py-1 rounded-sm bg-primary text-on-primary border border-primary neu-btn-tactile font-label text-label-sm whitespace-nowrap hover:bg-on-primary-container transition-colors duration-state-change">
+              Acknowledge
+            </button>
+          </div>
+        </article>
+
+        <!-- Notice 2 -->
+        <article data-category="circular" class="notice-card bg-surface border border-border rounded-md p-3.5 neu-raised flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container border border-border font-label text-label-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+              Circular • Action
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Yesterday</span>
+          </div>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Term 1 PTM &amp; Consent Slip</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+            Saturday, 16 Jan (09:00 AM – 01:00 PM) at Campus A. Please sign the digital consent for HPC review.
+          </p>
+          <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-border">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Academic Coordinator</span>
+            <button type="button" data-ack-btn class="px-3 py-1 rounded-sm bg-surface-recessed text-primary border border-border neu-btn-tactile font-label text-label-sm whitespace-nowrap hover:bg-surface-hover transition-colors duration-state-change">
+              Sign Consent
+            </button>
+          </div>
+        </article>
+
+        <!-- Notice 3 -->
+        <article data-category="transport" class="notice-card bg-surface border border-border rounded-md p-3.5 neu-raised flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container border border-border font-label text-label-sm">
+              Transport • RT-04
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container border border-border font-label text-label-sm">
+              Read
+            </span>
+          </div>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Bus RT-04 Pickup Timing Update</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+            Morning pickup at HAL 2nd Stage shifted by +5 mins (07:35 AM) effective Mon 04 Jan due to Indiranagar metro work.
+          </p>
+        </article>
+
+        <!-- Notice 4 -->
+        <article data-category="circular" class="notice-card bg-surface border border-border rounded-md p-3.5 neu-raised flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-full bg-surface-recessed text-on-surface-muted border border-border font-label text-label-sm">
+              Circular
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container border border-border font-label text-label-sm">
+              Read
+            </span>
+          </div>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Grade 8 Lab Coat Advisory</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+            Mandatory cotton lab coats for Chemistry &amp; Optics practicals starting Term 2.
+          </p>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- Bottom 4-Tab Bar: Home, Academics, Fees, Notices -->
+    <nav aria-label="Parent Mobile Navigation" class="bg-surface border-t border-border px-3 py-2 grid grid-cols-4 gap-1.5 sticky bottom-0 z-20">
+      <a href="../mobile-parent-view/ParentCompanionView.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded text-on-surface-muted hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../mobile-parent-academics/ParentAcademicsRequests.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded text-on-surface-muted hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Academics</span>
+      </a>
+      <a href="../mobile-parent-fees/ParentFeeLedger.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded text-on-surface-muted hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Fees</span>
+      </a>
+      <a href="#notices" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded bg-surface-recessed text-primary border border-border neu-recessed">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">campaign</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Notices</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const filterPills = document.querySelectorAll('.filter-pill');
+      const cards = document.querySelectorAll('.notice-card');
+
+      filterPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          const target = pill.getAttribute('data-filter');
+          filterPills.forEach(function (p) {
+            p.className = 'filter-pill px-3 py-1.5 rounded-full bg-surface text-on-surface-muted border border-border neu-btn-tactile font-label text-label-sm whitespace-nowrap shrink-0';
+          });
+          pill.className = 'filter-pill px-3 py-1.5 rounded-full bg-surface-recessed text-primary border border-border neu-recessed font-label text-label-sm whitespace-nowrap shrink-0';
+
+          cards.forEach(function (card) {
+            const cat = card.getAttribute('data-category');
+            if (target === 'all' || cat === target) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      let unread = 2;
+      const unreadBadge = document.getElementById('unread-badge');
+      document.querySelectorAll('[data-ack-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.textContent = 'Signed';
+          btn.disabled = true;
+          btn.className = 'px-3 py-1 rounded-sm bg-success-container text-on-success-container border border-border font-label text-label-sm whitespace-nowrap cursor-not-allowed';
+          if (unread > 0) {
+            unread -= 1;
+            if (unreadBadge) {
+              unreadBadge.textContent = unread === 0 ? 'All Read' : unread + ' Unread';
+              if (unread === 0) {
+                unreadBadge.className = 'px-2.5 py-1 rounded-full bg-success-container text-on-success-container border border-border font-label text-label-sm whitespace-nowrap shrink-0';
+              }
+            }
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

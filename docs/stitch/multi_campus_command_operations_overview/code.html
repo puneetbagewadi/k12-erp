@@ -1,0 +1,755 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Campus Command &amp; Operations Overview — Bengaluru K-12 Trust</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#E9EEF5',
+        'surface': '#EFF3F9',
+        'surface-recessed': '#E2E8F2',
+        'surface-hover': '#F4F7FC',
+        'on-surface': '#171C21',
+        'on-surface-muted': '#42474D',
+        'on-surface-subtle': '#595F65',
+        'border': '#D6DFEC',
+        'border-strong': '#C2C7CE',
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#05297A',
+        'secondary': '#0F766E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CCFBF1',
+        'on-secondary-container': '#003733',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003916',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#532200',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Restrained Neumorphism (Soft-UI) Elevation Tokens */
+    .neu-raised {
+      box-shadow: -5px -5px 12px rgba(255, 255, 255, 0.85), 5px 5px 14px rgba(148, 163, 184, 0.30);
+    }
+    .neu-raised-sm {
+      box-shadow: -3px -3px 7px rgba(255, 255, 255, 0.85), 3px 3px 8px rgba(148, 163, 184, 0.28);
+    }
+    .neu-recessed {
+      box-shadow: inset 3px 3px 6px rgba(148, 163, 184, 0.32), inset -3px -3px 6px rgba(255, 255, 255, 0.80);
+    }
+    .neu-btn-primary {
+      box-shadow: -2px -2px 6px rgba(255, 255, 255, 0.65), 3px 3px 8px rgba(30, 58, 138, 0.28);
+    }
+    .neu-btn-primary:active:not(:disabled) {
+      box-shadow: inset 2px 2px 5px rgba(5, 41, 122, 0.45);
+    }
+    .neu-btn-tactile {
+      box-shadow: -3px -3px 7px rgba(255, 255, 255, 0.85), 3px 3px 8px rgba(148, 163, 184, 0.28);
+    }
+    .neu-btn-tactile:active:not(:disabled) {
+      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.35), inset -2px -2px 5px rgba(255, 255, 255, 0.8);
+    }
+    .neu-row-hover:hover {
+      box-shadow: -2px -2px 6px rgba(255, 255, 255, 0.75), 2px 2px 6px rgba(148, 163, 184, 0.20);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Navigation Rail (240px, collapsible) -->
+    <aside id="sidebar-rail" class="w-60 shrink-0 min-h-[1024px] bg-surface border-r border-border flex flex-col justify-between p-gutter-md transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand / Trust Identity -->
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs pt-1">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0 neu-btn-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance</span>
+            </div>
+            <div class="sidebar-label min-w-0">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight">Bengaluru K-12</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Trust ERP &amp; HRMS</p>
+            </div>
+          </div>
+          <button id="sidebar-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Collapse navigation rail" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface text-on-surface-muted border border-border neu-btn-tactile hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+            <span id="sidebar-toggle-icon" class="material-symbols-outlined text-title-md">dock_to_right</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-1.5">
+          <a href="#overview" aria-current="page" class="flex items-center gap-gutter-md px-3 py-2.5 rounded bg-surface-recessed text-primary border border-border neu-recessed transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg font-semibold">Command Overview</span>
+          </a>
+          <a href="../admissions-crm/AdmissionsCRMPipeline.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Admissions CRM</span>
+          </a>
+          <a href="../student-directory/StudentDirectoryTCClearance.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Student Directory</span>
+          </a>
+          <a href="../fee-treasury/FeeTreasuryTallyReconciliation.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Fee &amp; Razorpay Ledger</span>
+          </a>
+          <a href="../hrms-payroll/HRMSPayrollConsole.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Staff HRMS &amp; Payroll</span>
+          </a>
+          <a href="../timetable-substitution/TimetableSubstitution.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">event_repeat</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Substitution Grid</span>
+          </a>
+          <a href="../campus-operations/CampusOperationsSafety.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">directions_bus</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Campus Ops &amp; Safety</span>
+          </a>
+          <a href="../fee-treasury/FeeTreasuryTallyReconciliation.html" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">sync_alt</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">TallyPrime Sync</span>
+            </span>
+            <span id="sidebar-sync-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="sidebar-label inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-warning-container text-on-warning-container border border-border tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">3</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Executive Profile Card -->
+      <div class="bg-surface-recessed border border-border rounded p-gutter-sm neu-recessed flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 font-label text-label-md font-semibold">
+          MI
+        </div>
+        <div class="sidebar-label min-w-0">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface font-semibold">Meenakshi Iyer</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Trust CFO • STF-0001</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Compact Top Utility Bar -->
+      <header class="bg-surface border-b border-border px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Left: Tenant Switcher, Academic Year Pill, Role Switcher -->
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <!-- Campus / Tenant Switcher -->
+          <div class="flex items-center gap-gutter-xs bg-surface-recessed border border-border rounded-sm px-2.5 py-1.5 neu-recessed">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">apartment</span>
+            <label for="campus-switcher" class="sr-only">Campus or Tenant Switcher</label>
+            <select id="campus-switcher" class="bg-transparent border-0 p-0 pr-6 font-label text-label-md text-on-surface focus:ring-0 cursor-pointer">
+              <option value="trust-hq">Trust HQ (All 4 Campuses)</option>
+              <option value="campus-a">Indiranagar Campus A</option>
+              <option value="campus-b">Whitefield Campus B</option>
+              <option value="campus-c">Jayanagar Campus C</option>
+              <option value="campus-d">Yelahanka Campus D</option>
+            </select>
+          </div>
+
+          <!-- Academic Year Pill -->
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-border neu-raised-sm font-label text-label-md text-primary tabular-nums">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_today</span>
+            <span data-design-text-token="label-md">AY 2026–27</span>
+          </span>
+
+          <!-- Role Switcher -->
+          <div class="flex items-center gap-gutter-xs bg-surface border border-border rounded-sm px-2.5 py-1.5 neu-raised-sm">
+            <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">admin_panel_settings</span>
+            <label for="role-switcher" class="font-label text-label-sm text-on-surface-subtle">Role:</label>
+            <select id="role-switcher" class="bg-transparent border-0 p-0 pr-6 font-label text-label-md text-on-surface font-semibold focus:ring-0 cursor-pointer">
+              <option value="cfo" selected>CFO</option>
+              <option value="principal">Principal</option>
+              <option value="bursar">Bursar</option>
+              <option value="coordinator">Coordinator</option>
+              <option value="teacher">Teacher</option>
+              <option value="parent">Parent</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Right: Global Search & Sync Status Pill -->
+        <div class="flex items-center gap-gutter-md">
+          <!-- Global Search -->
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-on-surface-subtle text-title-md absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <label for="global-search" class="sr-only">Global search across students, staff, and journals</label>
+            <input id="global-search" type="search" placeholder="Search Student ID, Staff ID, #JRN..." class="w-72 pl-9 pr-3 py-1.5 rounded-sm bg-surface-recessed border border-border neu-recessed font-body text-body-sm text-on-surface placeholder:text-on-surface-subtle focus:outline-none focus:ring-2 focus:ring-primary">
+          </div>
+
+          <!-- Sync: 3 Queued Status Pill -->
+          <button id="top-sync-pill" type="button" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-warning-container text-on-warning-container border border-border neu-btn-tactile hover:bg-surface-hover transition-colors duration-state-change">
+            <span id="top-sync-dot" class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+            <span id="top-sync-text" data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Sync: 3 Queued</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Canvas -->
+      <main class="flex-1 p-page-margin flex flex-col gap-section max-w-full">
+
+        <!-- Page Header -->
+        <section class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+              Multi-Campus Command &amp; Operations Overview
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted mt-0.5">
+              Consolidated trust telemetry across 4 Bengaluru campuses • Live fee, attendance, and TallyPrime reconciliation
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded bg-surface text-on-surface border border-border neu-btn-tactile transition-colors duration-state-change hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Export Tally XML</span>
+            </button>
+            <button id="flush-sync-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded bg-secondary text-on-secondary border border-secondary neu-btn-tactile transition-colors duration-state-change hover:bg-on-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">sync</span>
+              <span id="flush-sync-label" data-design-text-token="label-md" class="font-label text-label-md">Flush Sync Queue</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Top Row: 4 Soft-Extruded KPI Cards -->
+        <section aria-label="Key Performance Indicators" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- KPI 1: Total Enrolled Students -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-border rounded-md p-gutter-lg neu-raised flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Total Enrolled Students</h2>
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">groups</span>
+            </header>
+            <div class="bg-surface-recessed border border-border rounded px-gutter-md py-gutter-sm neu-recessed flex items-center justify-between gap-gutter-sm">
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">12,480</p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container tabular-nums whitespace-nowrap">+3.2% YoY</span>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle whitespace-nowrap">4 Campuses</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container tabular-nums whitespace-nowrap">98.1% Retention</span>
+            </footer>
+          </article>
+
+          <!-- KPI 2: Active Staff & Attendance % -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-border rounded-md p-gutter-lg neu-raised flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Active Staff &amp; Attendance</h2>
+              <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">how_to_reg</span>
+            </header>
+            <div class="bg-surface-recessed border border-border rounded px-gutter-md py-gutter-sm neu-recessed flex items-center justify-between gap-gutter-sm">
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">842 <span class="text-title-md text-on-secondary-container font-semibold">/ 96.4%</span></p>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">14 on leave</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning tabular-nums whitespace-nowrap">2 Subs Pending</span>
+            </footer>
+          </article>
+
+          <!-- KPI 3: Pending Fee Collections in INR -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-border rounded-md p-gutter-lg neu-raised flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Pending Fee Collections</h2>
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">currency_rupee</span>
+            </header>
+            <div class="bg-surface-recessed border border-border rounded px-gutter-md py-gutter-sm neu-recessed flex items-baseline justify-between gap-gutter-sm">
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">₹48,62,400</p>
+            </div>
+            <footer class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">412 Term 2 accounts</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-danger tabular-nums">18 TC Holds</span>
+            </footer>
+          </article>
+
+          <!-- KPI 4: TallyPrime Sync Health -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-border rounded-md p-gutter-lg neu-raised flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">TallyPrime Sync Health</h2>
+              <span class="material-symbols-outlined text-success text-headline-md" aria-hidden="true">cloud_done</span>
+            </header>
+            <div class="bg-surface-recessed border border-border rounded px-gutter-md py-gutter-sm neu-recessed flex items-center justify-between gap-gutter-sm">
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">99.4%</p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container whitespace-nowrap">Operational</span>
+            </div>
+            <footer class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">Last voucher: 4m ago</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning tabular-nums">3 Queued</span>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Main Split Grid: Left 8-col Campus Comparison Table | Right 4-col Actionable Exceptions Feed -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left 8-col: Campus Comparison Table -->
+          <div class="xl:col-span-8 bg-surface border border-border rounded-md neu-raised overflow-hidden">
+            <div class="px-gutter-lg py-gutter-md border-b border-border flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Campus Operations Comparison</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Real-time enrollment, staff attendance, pending INR fees, and ledger sync</p>
+              </div>
+              <!-- Soft-pressed Filter Tabs -->
+              <div role="tablist" aria-label="Campus filter" class="inline-flex items-center gap-1 p-1 rounded bg-surface-recessed border border-border neu-recessed">
+                <button type="button" role="tab" aria-selected="true" class="campus-tab px-3 py-1 rounded-sm bg-surface text-primary border border-border neu-raised-sm font-label text-label-md">All (4)</button>
+                <button type="button" role="tab" aria-selected="false" class="campus-tab px-3 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md">Attention (2)</button>
+              </div>
+            </div>
+
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-recessed border-b border-border">
+                  <tr>
+                    <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-muted">
+                      <span data-design-text-token="label-md">Campus &amp; Code</span>
+                    </th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted text-right">
+                      <span data-design-text-token="label-md">Students</span>
+                    </th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted text-right">
+                      <span data-design-text-token="label-md">Staff Att.</span>
+                    </th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted text-right">
+                      <span data-design-text-token="label-md">Pending Fees</span>
+                    </th>
+                    <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-muted">
+                      <span data-design-text-token="label-md">Ledger &amp; Sync</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border">
+                  <tr data-status="ok" class="campus-row hover:bg-surface-hover neu-row-hover transition-colors duration-state-change">
+                    <td class="px-gutter-lg py-3.5">
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Indiranagar Campus A</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">BLR-IND • CBSE • Principal: Dr. S. Nair</p>
+                    </td>
+                    <td class="px-4 py-3.5 text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">4,120</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-success font-medium">97.8%</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">₹14,20,500</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container border border-border">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Cleared</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <tr data-status="attention" class="campus-row hover:bg-surface-hover neu-row-hover transition-colors duration-state-change">
+                    <td class="px-gutter-lg py-3.5">
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Whitefield Campus B</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">BLR-WFD • ICSE • Principal: R. Kulkarni</p>
+                    </td>
+                    <td class="px-4 py-3.5 text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">3,540</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">95.2%</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">₹16,84,200</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container border border-border">
+                        <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">3 Queued</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <tr data-status="attention" class="campus-row hover:bg-surface-hover neu-row-hover transition-colors duration-state-change">
+                    <td class="px-gutter-lg py-3.5">
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Jayanagar Campus C</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">BLR-JYN • CBSE • Principal: K. Menon</p>
+                    </td>
+                    <td class="px-4 py-3.5 text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">2,790</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">96.1%</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-danger font-medium">₹11,42,900</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-danger-container text-on-danger-container border border-border whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-danger" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Batch Hold</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <tr data-status="ok" class="campus-row hover:bg-surface-hover neu-row-hover transition-colors duration-state-change">
+                    <td class="px-gutter-lg py-3.5">
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Yelahanka Campus D</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">BLR-YLK • IB / IGCSE • Principal: P. Shetty</p>
+                    </td>
+                    <td class="px-4 py-3.5 text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">2,030</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-success font-medium">96.5%</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">₹6,14,800</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container border border-border">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Cleared</span>
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right 4-col: Actionable Exceptions Feed -->
+          <aside aria-label="Actionable Exceptions" class="xl:col-span-4 bg-surface border border-border rounded-md p-gutter-lg neu-raised flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Actionable Exceptions</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Priority approvals &amp; holds</p>
+              </div>
+              <span class="inline-flex items-center justify-center min-w-6 h-6 px-2 rounded-full bg-danger-container text-on-danger-container border border-border font-label text-label-sm tabular-nums">3</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-md">
+              <!-- Exception 1: Approve Leave -> Assign Substitute -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-recessed border border-border rounded p-gutter-md neu-recessed flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Approve Leave → Assign Sub</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Ananya Rao (STF-1042) • Campus A</p>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container border border-border shrink-0">Pending</span>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">
+                  Grade 8 Mathematics (3 periods). Suggested sub: Karthik M. (STF-1108).
+                </p>
+                <footer class="flex items-center gap-gutter-sm pt-1">
+                  <button type="button" class="exception-action-btn px-3 py-1.5 rounded-sm bg-primary text-on-primary border border-primary neu-btn-primary font-label text-label-md hover:bg-on-primary-container transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Approve &amp; Assign</span>
+                  </button>
+                  <button type="button" class="px-3 py-1.5 rounded-sm bg-surface text-on-surface border border-border neu-btn-tactile font-label text-label-md hover:bg-surface-hover transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Reassign</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Exception 2: TC Hold: Library/Fee Dues -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-recessed border border-border rounded p-gutter-md neu-recessed flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">TC Hold: Library / Fee Dues</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Aarav Deshmukh (STU-BLR-4082) • Campus B</p>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-danger-container text-on-danger-container border border-border shrink-0">Hold</span>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle tabular-nums">
+                  ₹18,500 Term 2 balance + 2 overdue library volumes blocking TC release.
+                </p>
+                <footer class="flex items-center gap-gutter-sm pt-1">
+                  <button type="button" class="exception-action-btn px-3 py-1.5 rounded-sm bg-primary text-on-primary border border-primary neu-btn-primary font-label text-label-md hover:bg-on-primary-container transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Review Dues</span>
+                  </button>
+                  <button type="button" class="px-3 py-1.5 rounded-sm bg-surface text-on-surface border border-border neu-btn-tactile font-label text-label-md hover:bg-surface-hover transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Notify Parent</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Exception 3: Unreconciled Razorpay Batch -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-recessed border border-border rounded p-gutter-md neu-recessed flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Unreconciled Razorpay Batch</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Batch #RZP-2026-8841 • Campus C</p>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-danger-container text-on-danger-container border border-border shrink-0">Overdue</span>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle tabular-nums">
+                  ₹4,12,800 across 24 fee receipts awaiting TallyPrime ledger mapping.
+                </p>
+                <footer class="flex items-center gap-gutter-sm pt-1">
+                  <button type="button" class="exception-action-btn px-3 py-1.5 rounded-sm bg-secondary text-on-secondary border border-secondary neu-btn-tactile font-label text-label-md hover:bg-on-secondary-container transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Reconcile Batch</span>
+                  </button>
+                  <button type="button" class="px-3 py-1.5 rounded-sm bg-surface text-on-surface border border-border neu-btn-tactile font-label text-label-md hover:bg-surface-hover transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Inspect</span>
+                  </button>
+                </footer>
+              </article>
+            </div>
+          </aside>
+
+        </section>
+
+        <!-- Bottom Strip: Compact Activity Timeline (Immutable Audit & Ledger Events) -->
+        <section aria-label="Immutable Audit and Ledger Timeline" class="bg-surface border border-border rounded-md p-gutter-lg neu-raised flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">history_edu</span>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Immutable Audit &amp; Ledger Timeline</h2>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Append-only • Reversing entries enforced</span>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+            <div class="bg-surface-recessed border border-border rounded p-gutter-md neu-recessed flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary font-semibold tabular-nums">10:42 IST</span>
+                <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Ledger</span>
+              </div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Journal #JRN-4092 Posted • Reversing Entry Only</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle tabular-nums">₹1,24,000 Refund Adj. • Campus B</p>
+            </div>
+
+            <div class="bg-surface-recessed border border-border rounded p-gutter-md neu-recessed flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-danger font-semibold tabular-nums">09:58 IST</span>
+                <span class="px-2 py-0.5 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm">HRMS LOP</span>
+              </div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Payroll #PAY-2026-12 Locked • 2 LOP Entries</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle tabular-nums">STF-1089, STF-1142 • Campus A</p>
+            </div>
+
+            <div class="bg-surface-recessed border border-border rounded p-gutter-md neu-recessed flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container font-semibold tabular-nums">09:30 IST</span>
+                <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">TallyPrime</span>
+              </div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">48 Fee Vouchers Committed to Trust Ledger</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle tabular-nums">Batch #TLY-9021 • Trust HQ</p>
+            </div>
+
+            <div class="bg-surface-recessed border border-border rounded p-gutter-md neu-recessed flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-secondary-container font-semibold tabular-nums">09:12 IST</span>
+                <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Clearance</span>
+              </div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">TC Clearance Released • STU-BLR-3910</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">Bursar &amp; Library Sign-off • Campus C</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('sidebar-toggle');
+      const sidebar = document.getElementById('sidebar-rail');
+      const toggleIcon = document.getElementById('sidebar-toggle-icon');
+      const labels = document.querySelectorAll('.sidebar-label');
+      let collapsed = false;
+
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', function () {
+          collapsed = !collapsed;
+          if (collapsed) {
+            sidebar.classList.remove('w-60');
+            sidebar.classList.add('w-20');
+            toggleIcon.textContent = 'dock_to_left';
+            labels.forEach(function (el) { el.classList.add('hidden'); });
+          } else {
+            sidebar.classList.remove('w-20');
+            sidebar.classList.add('w-60');
+            toggleIcon.textContent = 'dock_to_right';
+            labels.forEach(function (el) { el.classList.remove('hidden'); });
+          }
+        });
+      }
+
+      const tabs = document.querySelectorAll('.campus-tab');
+      const rows = document.querySelectorAll('.campus-row');
+      tabs.forEach(function (tab, idx) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-surface', 'text-primary', 'border', 'border-border', 'neu-raised-sm');
+            t.classList.add('text-on-surface-muted');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('bg-surface', 'text-primary', 'border', 'border-border', 'neu-raised-sm');
+          tab.classList.remove('text-on-surface-muted');
+
+          rows.forEach(function (row) {
+            if (idx === 0 || row.getAttribute('data-status') === 'attention') {
+              row.classList.remove('hidden');
+            } else {
+              row.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      const flushBtn = document.getElementById('flush-sync-btn');
+      const flushLabel = document.getElementById('flush-sync-label');
+      const topSyncPill = document.getElementById('top-sync-pill');
+      const topSyncDot = document.getElementById('top-sync-dot');
+      const topSyncText = document.getElementById('top-sync-text');
+      const sidebarSyncBadge = document.getElementById('sidebar-sync-badge');
+
+      if (flushBtn) {
+        flushBtn.addEventListener('click', function () {
+          if (flushLabel) flushLabel.textContent = 'Queue Flushed';
+          flushBtn.disabled = true;
+          flushBtn.classList.remove('bg-secondary', 'border-secondary');
+          flushBtn.classList.add('bg-success', 'border-success', 'cursor-not-allowed');
+          if (topSyncPill && topSyncDot && topSyncText) {
+            topSyncPill.classList.remove('bg-warning-container', 'text-on-warning-container');
+            topSyncPill.classList.add('bg-success-container', 'text-on-success-container');
+            topSyncDot.classList.remove('bg-warning');
+            topSyncDot.classList.add('bg-success');
+            topSyncText.textContent = 'Sync: 0 Queued';
+          }
+          if (sidebarSyncBadge) {
+            sidebarSyncBadge.classList.remove('bg-warning-container', 'text-on-warning-container');
+            sidebarSyncBadge.classList.add('bg-success-container', 'text-on-success-container');
+            const badgeText = sidebarSyncBadge.querySelector('span');
+            if (badgeText) badgeText.textContent = '0';
+          }
+        });
+      }
+
+      const campusSwitcher = document.getElementById('campus-switcher');
+      const globalSearch = document.getElementById('global-search');
+      function filterTable() {
+        const campusVal = campusSwitcher ? campusSwitcher.value : 'trust-hq';
+        const query = globalSearch ? globalSearch.value.trim().toLowerCase() : '';
+        rows.forEach(function (row) {
+          const text = row.textContent.toLowerCase();
+          const matchCampus = campusVal === 'trust-hq' ||
+            (campusVal === 'campus-a' && text.indexOf('campus a') !== -1) ||
+            (campusVal === 'campus-b' && text.indexOf('campus b') !== -1) ||
+            (campusVal === 'campus-c' && text.indexOf('campus c') !== -1) ||
+            (campusVal === 'campus-d' && text.indexOf('campus d') !== -1);
+          const matchSearch = !query || text.indexOf(query) !== -1;
+          if (matchCampus && matchSearch) {
+            row.classList.remove('hidden');
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+      }
+      if (campusSwitcher) campusSwitcher.addEventListener('change', filterTable);
+      if (globalSearch) globalSearch.addEventListener('input', filterTable);
+
+      const actionBtns = document.querySelectorAll('.exception-action-btn');
+      actionBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const span = btn.querySelector('span');
+          if (span) span.textContent = 'Processed';
+          btn.disabled = true;
+          btn.classList.remove('bg-primary', 'border-primary', 'bg-secondary', 'border-secondary');
+          btn.classList.add('bg-success', 'border-success', 'text-on-success', 'cursor-not-allowed');
+          const card = btn.closest('article');
+          if (card) {
+            const statusPill = card.querySelector('header span');
+            if (statusPill) {
+              statusPill.classList.remove('bg-warning-container', 'text-on-warning-container', 'bg-danger-container', 'text-on-danger-container');
+              statusPill.classList.add('bg-success-container', 'text-on-success-container');
+              statusPill.textContent = 'Cleared';
+            }
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

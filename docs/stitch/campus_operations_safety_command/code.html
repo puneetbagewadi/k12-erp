@@ -1,0 +1,532 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Operations &amp; Safety Command — Bengaluru K-12 Trust</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#E9EEF5',
+        'surface': '#EFF3F9',
+        'surface-recessed': '#E2E8F2',
+        'surface-hover': '#F4F7FC',
+        'on-surface': '#171C21',
+        'on-surface-muted': '#42474D',
+        'on-surface-subtle': '#595F65',
+        'border': '#D6DFEC',
+        'border-strong': '#C2C7CE',
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#05297A',
+        'secondary': '#0F766E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CCFBF1',
+        'on-secondary-container': '#003733',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003916',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#532200',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .neu-raised {
+      box-shadow: -5px -5px 12px rgba(255, 255, 255, 0.85), 5px 5px 14px rgba(148, 163, 184, 0.30);
+    }
+    .neu-raised-sm {
+      box-shadow: -3px -3px 7px rgba(255, 255, 255, 0.85), 3px 3px 8px rgba(148, 163, 184, 0.28);
+    }
+    .neu-recessed {
+      box-shadow: inset 3px 3px 6px rgba(148, 163, 184, 0.32), inset -3px -3px 6px rgba(255, 255, 255, 0.80);
+    }
+    .neu-btn-primary {
+      box-shadow: -2px -2px 6px rgba(255, 255, 255, 0.65), 3px 3px 8px rgba(30, 58, 138, 0.28);
+    }
+    .neu-btn-tactile {
+      box-shadow: -3px -3px 7px rgba(255, 255, 255, 0.85), 3px 3px 8px rgba(148, 163, 184, 0.28);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Navigation Rail (240px, collapsible) -->
+    <aside id="sidebar-rail" class="w-60 shrink-0 min-h-[1024px] bg-surface border-r border-border flex flex-col justify-between p-gutter-md transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs pt-1">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0 neu-btn-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance</span>
+            </div>
+            <div class="sidebar-label min-w-0">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight">Bengaluru K-12</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Trust ERP &amp; HRMS</p>
+            </div>
+          </div>
+          <button id="sidebar-toggle" type="button" aria-label="Collapse navigation rail" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface text-on-surface-muted border border-border neu-btn-tactile hover:bg-surface-hover shrink-0">
+            <span id="sidebar-toggle-icon" class="material-symbols-outlined text-title-md">dock_to_right</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-1.5">
+          <a href="../command-overview/MultiCampusCommandOverview.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Command Overview</span>
+          </a>
+          <a href="../admissions-crm/AdmissionsCRMPipeline.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Admissions CRM</span>
+          </a>
+          <a href="../student-directory/StudentDirectoryTCClearance.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Student Directory</span>
+          </a>
+          <a href="../fee-treasury/FeeTreasuryTallyReconciliation.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Fee &amp; Razorpay Ledger</span>
+          </a>
+          <a href="../hrms-payroll/HRMSPayrollConsole.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Staff HRMS &amp; Payroll</span>
+          </a>
+          <a href="../timetable-substitution/TimetableSubstitution.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">event_repeat</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Substitution Grid</span>
+          </a>
+          <a href="#campus-ops" aria-current="page" class="flex items-center gap-gutter-md px-3 py-2.5 rounded bg-surface-recessed text-primary border border-border neu-recessed transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_bus</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Campus Ops &amp; Safety</span>
+          </a>
+          <a href="../fee-treasury/FeeTreasuryTallyReconciliation.html" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">sync_alt</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">TallyPrime Sync</span>
+            </span>
+            <span class="sidebar-label inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-warning-container text-on-warning-container border border-border tabular-nums font-label text-label-sm">3</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="bg-surface-recessed border border-border rounded p-gutter-sm neu-recessed flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 font-label text-label-md font-semibold">MI</div>
+        <div class="sidebar-label min-w-0">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Meenakshi Iyer</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Trust CFO • STF-0001</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Compact Top Utility Bar -->
+      <header class="bg-surface border-b border-border px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-xs bg-surface-recessed border border-border rounded-sm px-2.5 py-1.5 neu-recessed">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">apartment</span>
+            <label for="campus-switcher" class="sr-only">Campus or Tenant Switcher</label>
+            <select id="campus-switcher" class="bg-transparent border-0 p-0 pr-6 font-label text-label-md text-on-surface focus:ring-0 cursor-pointer">
+              <option value="trust-hq" selected>Trust HQ (All 4 Campuses)</option>
+              <option value="campus-a">Indiranagar Campus A</option>
+              <option value="campus-b">Whitefield Campus B</option>
+              <option value="campus-c">Jayanagar Campus C</option>
+              <option value="campus-d">Yelahanka Campus D</option>
+            </select>
+          </div>
+
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-border neu-raised-sm font-label text-label-md text-primary tabular-nums">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_today</span>
+            <span>AY 2026–27</span>
+          </span>
+
+          <div class="flex items-center gap-gutter-xs bg-surface border border-border rounded-sm px-2.5 py-1.5 neu-raised-sm">
+            <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">admin_panel_settings</span>
+            <span class="font-label text-label-sm text-on-surface-subtle">Role:</span>
+            <select aria-label="Role Switcher" class="bg-transparent border-0 p-0 pr-6 font-label text-label-md text-on-surface focus:ring-0 cursor-pointer">
+              <option value="ops-director" selected>Ops &amp; Safety Lead</option>
+              <option value="principal">Principal</option>
+              <option value="transport">Transport Officer</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-on-surface-subtle text-title-md absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search Bus #, Gate Pass, Dorm..." class="w-64 pl-9 pr-3 py-1.5 rounded-sm bg-surface-recessed border border-border neu-recessed font-body text-body-sm text-on-surface placeholder:text-on-surface-subtle focus:outline-none focus:ring-2 focus:ring-primary">
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-success-container text-on-success-container border border-border neu-raised-sm font-label text-label-md tabular-nums">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span>3s MQTT Live</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-page-margin flex flex-col gap-section">
+
+        <!-- Page Header -->
+        <section class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Campus Operations &amp; Safety Command</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted mt-0.5">
+              Real-time GPS bus telemetry, visitor gate security, hostel boarding roll-call, and RFID/TC batch printing
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-danger-container text-on-danger-container border border-border neu-btn-tactile font-label text-label-md hover:bg-surface-hover">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+              <span>Broadcast Emergency SMS</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 2x2 Grid of 4 Modular Widgets -->
+        <section aria-label="Campus Operations Modules" class="grid grid-cols-1 xl:grid-cols-2 gap-gutter-lg items-stretch">
+
+          <!-- Widget 1: Live Bus Fleet Telemetry -->
+          <article class="bg-surface border border-border rounded-md p-gutter-lg neu-raised flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-2 pb-gutter-sm border-b border-border">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">directions_bus</span>
+                <div>
+                  <h2 class="font-headline text-headline-md text-on-surface">Live Bus Fleet Telemetry</h2>
+                  <p class="font-body text-body-sm text-on-surface-muted">28 / 28 Buses Active • Bengaluru Ring Road</p>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container border border-border font-label text-label-sm tabular-nums">
+                <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+                <span>3s MQTT Heartbeat</span>
+              </span>
+            </header>
+
+            <!-- Stylized SVG Bengaluru Route Map -->
+            <div class="bg-surface-recessed border border-border rounded p-3 neu-recessed">
+              <svg viewBox="0 0 520 175" class="w-full h-40" role="img" aria-label="Bengaluru campus bus route telemetry map">
+                <rect x="0" y="0" width="520" height="175" rx="8" fill="#E2E8F2"></rect>
+                <!-- Outer Ring Road & Arterial Paths -->
+                <path d="M 45 125 Q 150 35, 275 50 T 470 95" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="5 4"></path>
+                <path d="M 70 45 L 250 115 L 430 45" fill="none" stroke="#1E3A8A" stroke-width="2.5" stroke-opacity="0.45"></path>
+                <path d="M 120 150 L 260 90 L 410 140" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-opacity="0.45"></path>
+
+                <!-- Campus Hubs -->
+                <circle cx="95" cy="52" r="6" fill="#1E3A8A"></circle>
+                <text x="106" y="56" font-family="Poppins, sans-serif" font-size="11" font-weight="600" fill="#171C21">Yelahanka D</text>
+
+                <circle cx="255" cy="108" r="7" fill="#1E3A8A"></circle>
+                <text x="266" y="112" font-family="Poppins, sans-serif" font-size="11" font-weight="600" fill="#171C21">Indiranagar A</text>
+
+                <circle cx="425" cy="48" r="6" fill="#1E3A8A"></circle>
+                <text x="355" y="34" font-family="Poppins, sans-serif" font-size="11" font-weight="600" fill="#171C21">Whitefield B</text>
+
+                <circle cx="135" cy="148" r="6" fill="#1E3A8A"></circle>
+                <text x="147" y="152" font-family="Poppins, sans-serif" font-size="11" font-weight="600" fill="#171C21">Jayanagar C</text>
+
+                <!-- Active Bus Pins -->
+                <g transform="translate(178, 74)">
+                  <rect x="-28" y="-12" width="56" height="22" rx="11" fill="#0F766E"></rect>
+                  <text x="0" y="3" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">R-14</text>
+                </g>
+                <g transform="translate(345, 76)">
+                  <rect x="-28" y="-12" width="56" height="22" rx="11" fill="#1E3A8A"></rect>
+                  <text x="0" y="3" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">R-08</text>
+                </g>
+                <g transform="translate(310, 132)">
+                  <rect x="-28" y="-12" width="56" height="22" rx="11" fill="#B45309"></rect>
+                  <text x="0" y="3" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">R-21</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- 500m Stop Proximity Alert Feed -->
+            <div class="flex flex-col gap-2">
+              <div class="bg-success-container border border-border rounded px-3 py-2 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="material-symbols-outlined text-on-success-container text-title-md shrink-0" aria-hidden="true">notifications_active</span>
+                  <span class="font-label text-label-sm text-on-success-container truncate">500m Stop Proximity Alert Sent • Route R-14 (HSR Layout)</span>
+                </div>
+                <span class="font-label text-label-sm text-on-success-container tabular-nums shrink-0">07:42 AM</span>
+              </div>
+              <div class="bg-surface-recessed border border-border rounded px-3 py-2 flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-on-surface">Route R-21 (Bellandur) • +6m Traffic Delay</span>
+                <span class="font-label text-label-sm text-on-warning-container tabular-nums">ETA 07:54 AM</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Widget 2: Security Gate & Visitor Log -->
+          <article class="bg-surface border border-border rounded-md p-gutter-lg neu-raised flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-2 pb-gutter-sm border-b border-border">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">qr_code_scanner</span>
+                <div>
+                  <h2 class="font-headline text-headline-md text-on-surface">Security Gate &amp; Visitor Log</h2>
+                  <p class="font-body text-body-sm text-on-surface-muted">Digital gate passes, host approvals &amp; anti-loitering timers</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container border border-border font-label text-label-sm tabular-nums">2 Active Inside</span>
+            </header>
+
+            <div class="flex flex-col gap-3">
+              <!-- Visitor Pass 1 -->
+              <div class="bg-surface-recessed border border-border rounded p-3 neu-recessed flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 font-label text-label-md font-semibold">RK</div>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <p class="font-title text-title-md text-on-surface">Rajesh Kulkarni</p>
+                      <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Host: Ananya Rao ✓</span>
+                    </div>
+                    <p class="font-body text-body-sm text-on-surface-muted tabular-nums">Pass #VGP-884 • Parent Meeting • Escort: Guard S. Gowda</p>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="px-2.5 py-1 rounded-full bg-surface border border-border font-label text-label-sm text-on-surface tabular-nums">18m / 45m</span>
+                </div>
+              </div>
+
+              <!-- Visitor Pass 2 (Anti-loitering alert) -->
+              <div class="bg-surface-recessed border border-border rounded p-3 neu-recessed flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 font-label text-label-md font-semibold">VM</div>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <p class="font-title text-title-md text-on-surface">Vikram Mehta</p>
+                      <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Host: Bursar ✓</span>
+                    </div>
+                    <p class="font-body text-body-sm text-on-surface-muted tabular-nums">Pass #VGP-881 • Tally Audit Vendor • Escort Verified</p>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container border border-border font-label text-label-sm tabular-nums">41m / 45m</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-border">
+              <span class="font-label text-label-sm text-on-surface-subtle">Gate 1 &amp; Gate 2 Biometric Turnstiles Online</span>
+              <button type="button" class="px-3 py-1.5 rounded-sm bg-primary text-on-primary neu-btn-primary font-label text-label-sm hover:bg-on-primary-container">Issue Gate Pass</button>
+            </div>
+          </article>
+
+          <!-- Widget 3: Hostel & Boarding Board -->
+          <article class="bg-surface border border-border rounded-md p-gutter-lg neu-raised flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-2 pb-gutter-sm border-b border-border">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">hotel</span>
+                <div>
+                  <h2 class="font-headline text-headline-md text-on-surface">Hostel &amp; Boarding Board</h2>
+                  <p class="font-body text-body-sm text-on-surface-muted">Dorm occupancy, mess dietary headcount &amp; night curfew</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container border border-border font-label text-label-sm tabular-nums">270 / 270 Curfew OK</span>
+            </header>
+
+            <div class="flex flex-col gap-3">
+              <!-- Dorm Occupancy Bars -->
+              <div class="bg-surface-recessed border border-border rounded p-3 neu-recessed flex flex-col gap-2.5">
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-label text-label-sm text-on-surface">Boys Dorm Block A (Yelahanka)</span>
+                    <span class="font-label text-label-sm text-on-surface tabular-nums">142 / 160 Beds (89%)</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-surface border border-border overflow-hidden">
+                    <div class="h-full bg-primary rounded-full" style="width: 89%;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-label text-label-sm text-on-surface">Girls Dorm Block B (Yelahanka)</span>
+                    <span class="font-label text-label-sm text-on-surface tabular-nums">128 / 140 Beds (91%)</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-surface border border-border overflow-hidden">
+                    <div class="h-full bg-secondary rounded-full" style="width: 91%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mess Dietary Count & Curfew Status -->
+              <div class="grid grid-cols-3 gap-2.5 tabular-nums">
+                <div class="bg-surface border border-border rounded p-2.5 neu-raised-sm text-center">
+                  <p class="font-headline text-headline-md text-on-surface">210</p>
+                  <p class="font-label text-label-sm text-on-surface-muted">Veg Meals</p>
+                </div>
+                <div class="bg-surface border border-border rounded p-2.5 neu-raised-sm text-center">
+                  <p class="font-headline text-headline-md text-on-surface">42</p>
+                  <p class="font-label text-label-sm text-on-surface-muted">Jain Meals</p>
+                </div>
+                <div class="bg-surface border border-border rounded p-2.5 neu-raised-sm text-center">
+                  <p class="font-headline text-headline-md text-on-danger-container">18</p>
+                  <p class="font-label text-label-sm text-on-surface-muted">Allergy Watch</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-border">
+              <span class="font-label text-label-sm text-on-success-container">Night Curfew Roll-Call Verified at 21:30</span>
+              <span class="font-label text-label-sm text-on-surface-subtle">Warden: P. Hegde</span>
+            </div>
+          </article>
+
+          <!-- Widget 4: Library & Certificate Print Queue -->
+          <article class="bg-surface border border-border rounded-md p-gutter-lg neu-raised flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-2 pb-gutter-sm border-b border-border">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">local_library</span>
+                <div>
+                  <h2 class="font-headline text-headline-md text-on-surface">Library &amp; Certificate Print Queue</h2>
+                  <p class="font-body text-body-sm text-on-surface-muted">Overdue circulation fines &amp; RFID / TC batch printing</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container border border-border font-label text-label-sm tabular-nums">14 Overdue</span>
+            </header>
+
+            <div class="flex flex-col gap-3">
+              <!-- Overdue Books / Fines Counter -->
+              <div class="bg-surface-recessed border border-border rounded p-3 neu-recessed flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-muted">Library Overdue Books &amp; Fines</p>
+                  <p class="font-headline text-headline-md text-on-danger-container tabular-nums">14 Books • ₹1,840 Pending</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-danger-container text-on-danger-container border border-border font-label text-label-sm">Blocks TC</span>
+              </div>
+
+              <!-- Batch Print Queue -->
+              <div class="bg-surface border border-border rounded p-3 neu-raised-sm flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-title text-title-md text-on-surface">Batch #RFID-042 • Student RFID Cards</p>
+                  <p class="font-body text-body-sm text-on-surface-muted tabular-nums">18 New Admissions • Zebra ZC300 Ready</p>
+                </div>
+                <button type="button" class="print-batch-btn px-3 py-1.5 rounded-sm bg-primary text-on-primary neu-btn-primary font-label text-label-sm whitespace-nowrap hover:bg-on-primary-container">Print 18 Cards</button>
+              </div>
+
+              <div class="bg-surface border border-border rounded p-3 neu-raised-sm flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-title text-title-md text-on-surface">Transfer Certificates (Signed)</p>
+                  <p class="font-body text-body-sm text-on-surface-muted tabular-nums">3 Cleared TCs • Watermarked Parchment</p>
+                </div>
+                <button type="button" class="print-batch-btn px-3 py-1.5 rounded-sm bg-surface-recessed text-on-surface border border-border font-label text-label-sm whitespace-nowrap hover:bg-surface-hover">Print 3 TCs</button>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('sidebar-toggle');
+      const sidebar = document.getElementById('sidebar-rail');
+      const toggleIcon = document.getElementById('sidebar-toggle-icon');
+      const labels = document.querySelectorAll('.sidebar-label');
+      let collapsed = false;
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', function () {
+          collapsed = !collapsed;
+          sidebar.classList.toggle('w-60', !collapsed);
+          sidebar.classList.toggle('w-20', collapsed);
+          toggleIcon.textContent = collapsed ? 'dock_to_left' : 'dock_to_right';
+          labels.forEach(function (el) { el.classList.toggle('hidden', collapsed); });
+        });
+      }
+
+      const printBtns = document.querySelectorAll('.print-batch-btn');
+      printBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.disabled = true;
+          btn.textContent = 'Sent to Printer';
+          btn.classList.remove('bg-primary', 'text-on-primary', 'bg-surface-recessed', 'text-on-surface');
+          btn.classList.add('bg-success-container', 'text-on-success-container', 'cursor-not-allowed');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

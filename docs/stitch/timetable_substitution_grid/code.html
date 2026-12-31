@@ -1,0 +1,783 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timetable &amp; Substitution Grid — Bengaluru K-12 Trust</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#E9EEF5',
+        'surface': '#EFF3F9',
+        'surface-recessed': '#E2E8F2',
+        'surface-hover': '#F4F7FC',
+        'on-surface': '#171C21',
+        'on-surface-muted': '#42474D',
+        'on-surface-subtle': '#595F65',
+        'border': '#D6DFEC',
+        'border-strong': '#C2C7CE',
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#05297A',
+        'secondary': '#0F766E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CCFBF1',
+        'on-secondary-container': '#003733',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003916',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#532200',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Restrained Neumorphism (Soft-UI) Elevation Tokens */
+    .neu-raised {
+      box-shadow: -5px -5px 12px rgba(255, 255, 255, 0.85), 5px 5px 14px rgba(148, 163, 184, 0.30);
+    }
+    .neu-raised-sm {
+      box-shadow: -3px -3px 7px rgba(255, 255, 255, 0.85), 3px 3px 8px rgba(148, 163, 184, 0.28);
+    }
+    .neu-recessed {
+      box-shadow: inset 3px 3px 6px rgba(148, 163, 184, 0.32), inset -3px -3px 6px rgba(255, 255, 255, 0.80);
+    }
+    .neu-btn-primary {
+      box-shadow: -2px -2px 6px rgba(255, 255, 255, 0.65), 3px 3px 8px rgba(30, 58, 138, 0.28);
+    }
+    .neu-btn-primary:active:not(:disabled) {
+      box-shadow: inset 2px 2px 5px rgba(5, 41, 122, 0.45);
+    }
+    .neu-btn-tactile {
+      box-shadow: -3px -3px 7px rgba(255, 255, 255, 0.85), 3px 3px 8px rgba(148, 163, 184, 0.28);
+    }
+    .neu-btn-tactile:active:not(:disabled) {
+      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.35), inset -2px -2px 5px rgba(255, 255, 255, 0.8);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Navigation Rail (240px, collapsible) -->
+    <aside id="sidebar-rail" class="w-60 shrink-0 min-h-[1024px] bg-surface border-r border-border flex flex-col justify-between p-gutter-md transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand / Trust Identity -->
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs pt-1">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0 neu-btn-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance</span>
+            </div>
+            <div class="sidebar-label min-w-0">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight">Bengaluru K-12</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Trust ERP &amp; HRMS</p>
+            </div>
+          </div>
+          <button id="sidebar-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Collapse navigation rail" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface text-on-surface-muted border border-border neu-btn-tactile hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+            <span id="sidebar-toggle-icon" class="material-symbols-outlined text-title-md">dock_to_right</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation (Substitution Grid Active) -->
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-1.5">
+          <a href="../command-overview/MultiCampusCommandOverview.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Command Overview</span>
+          </a>
+          <a href="../admissions-crm/AdmissionsCRMPipeline.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Admissions CRM</span>
+          </a>
+          <a href="../student-directory/StudentDirectoryTCClearance.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Student Directory</span>
+          </a>
+          <a href="../fee-treasury/FeeTreasuryTallyReconciliation.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Fee &amp; Razorpay Ledger</span>
+          </a>
+          <a href="../hrms-payroll/HRMSPayrollConsole.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Staff HRMS &amp; Payroll</span>
+          </a>
+          <a href="#substitutions" aria-current="page" class="flex items-center gap-gutter-md px-3 py-2.5 rounded bg-surface-recessed text-primary border border-border neu-recessed transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">event_repeat</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Substitution Grid</span>
+          </a>
+          <a href="../campus-operations/CampusOperationsSafety.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">directions_bus</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Campus Ops &amp; Safety</span>
+          </a>
+          <a href="../fee-treasury/FeeTreasuryTallyReconciliation.html" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">sync_alt</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">TallyPrime Sync</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="sidebar-label inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-warning-container text-on-warning-container border border-border tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">3</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Executive Profile Card -->
+      <div class="bg-surface-recessed border border-border rounded p-gutter-sm neu-recessed flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 font-label text-label-md font-semibold">
+          MI
+        </div>
+        <div class="sidebar-label min-w-0">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Meenakshi Iyer</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Trust CFO • STF-0001</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Compact Top Utility Bar (Identical Shell) -->
+      <header class="bg-surface border-b border-border px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <!-- Campus / Tenant Switcher -->
+          <div class="flex items-center gap-gutter-xs bg-surface-recessed border border-border rounded-sm px-2.5 py-1.5 neu-recessed">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">apartment</span>
+            <label for="campus-switcher" class="sr-only">Campus or Tenant Switcher</label>
+            <select id="campus-switcher" class="bg-transparent border-0 p-0 pr-6 font-label text-label-md text-on-surface focus:ring-0 cursor-pointer">
+              <option value="campus-a" selected>Indiranagar Campus A</option>
+              <option value="trust-hq">Trust HQ (All 4 Campuses)</option>
+              <option value="campus-b">Whitefield Campus B</option>
+              <option value="campus-c">Jayanagar Campus C</option>
+              <option value="campus-d">Yelahanka Campus D</option>
+            </select>
+          </div>
+
+          <!-- Academic Year Pill -->
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-border neu-raised-sm font-label text-label-md text-primary tabular-nums">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_today</span>
+            <span data-design-text-token="label-md">AY 2026–27</span>
+          </span>
+
+          <!-- Role Switcher -->
+          <div class="flex items-center gap-gutter-xs bg-surface border border-border rounded-sm px-2.5 py-1.5 neu-raised-sm">
+            <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">admin_panel_settings</span>
+            <label for="role-switcher" class="font-label text-label-sm text-on-surface-subtle">Role:</label>
+            <select id="role-switcher" class="bg-transparent border-0 p-0 pr-6 font-label text-label-md text-on-surface focus:ring-0 cursor-pointer">
+              <option value="coordinator" selected>Coordinator</option>
+              <option value="cfo">CFO</option>
+              <option value="principal">Principal</option>
+              <option value="bursar">Bursar</option>
+              <option value="teacher">Teacher</option>
+              <option value="parent">Parent</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-on-surface-subtle text-title-md absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <label for="global-search" class="sr-only">Global search across students, staff, and journals</label>
+            <input id="global-search" type="search" placeholder="Search Student ID, Staff ID, #JRN..." class="w-72 pl-9 pr-3 py-1.5 rounded-sm bg-surface-recessed border border-border neu-recessed font-body text-body-sm text-on-surface placeholder:text-on-surface-subtle focus:outline-none focus:ring-2 focus:ring-primary">
+          </div>
+
+          <button type="button" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-warning-container text-on-warning-container border border-border neu-btn-tactile hover:bg-surface-hover transition-colors duration-state-change">
+            <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Sync: 3 Queued</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace + Slide-Over Drawer Split -->
+      <div class="flex-1 flex flex-col xl:flex-row min-w-0">
+
+        <!-- Left / Center: Weekly Period Grid Area -->
+        <main class="flex-1 min-w-0 p-page-margin flex flex-col gap-gutter-lg">
+
+          <!-- Page Header & Controls -->
+          <section class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+                Timetable &amp; Leave-to-Substitution Grid
+              </h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted mt-0.5">
+                Indiranagar Campus A • Grade 8-A Master Schedule • Week of 28 Dec 2026 – 02 Jan 2027
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <!-- Section Selector -->
+              <div class="inline-flex items-center gap-1 p-1 rounded bg-surface-recessed border border-border neu-recessed">
+                <button type="button" class="px-3 py-1 rounded-sm bg-surface text-primary border border-border neu-raised-sm font-label text-label-md">Grade 8-A</button>
+                <button type="button" class="px-3 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md">Grade 8-B</button>
+                <button type="button" class="px-3 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md">Grade 9-A</button>
+              </div>
+              <button id="toggle-drawer-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-surface text-on-surface border border-border neu-btn-tactile hover:bg-surface-hover transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_search</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Substitute Pool (3)</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Approved Leave Alert Strip -->
+          <section aria-label="Approved Leave Summary" class="bg-surface border border-border rounded-md px-gutter-lg py-gutter-md neu-raised flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded bg-danger-container text-on-danger-container border border-border flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">event_busy</span>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Approved Leave: Ananya Rao (STF-1042)</h2>
+                  <span class="px-2.5 py-0.5 rounded-full bg-danger-container text-on-danger-container border border-border font-label text-label-sm tabular-nums">3 Periods Unstaffed</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted mt-0.5 tabular-nums">
+                  Casual Leave (CL) Approved by Principal Dr. S. Nair • Wed 30 Dec 2026 • Balance: 2.0 CL remaining
+                </p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container border border-border font-label text-label-sm">Zero LOP Impact</span>
+          </section>
+
+          <!-- Weekly Period Grid -->
+          <section aria-label="Weekly Period Grid" class="bg-surface border border-border rounded-md neu-raised overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[780px]">
+                <thead class="bg-surface-recessed border-b border-border">
+                  <tr>
+                    <th scope="col" class="px-3 py-3 font-label text-label-md text-on-surface-muted w-28">
+                      <span data-design-text-token="label-md">Period</span>
+                    </th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-md text-on-surface-muted">
+                      <span data-design-text-token="label-md">Mon 28</span>
+                    </th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-md text-on-surface-muted">
+                      <span data-design-text-token="label-md">Tue 29</span>
+                    </th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-md text-primary bg-primary-container">
+                      <span data-design-text-token="label-md">Wed 30 (Today)</span>
+                    </th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-md text-on-surface-muted">
+                      <span data-design-text-token="label-md">Thu 31</span>
+                    </th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-md text-on-surface-muted">
+                      <span data-design-text-token="label-md">Fri 01</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border">
+                  <!-- Period 1 -->
+                  <tr>
+                    <td class="px-3 py-3 bg-surface-recessed border-r border-border align-top">
+                      <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">P1</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">08:30–09:15</p>
+                    </td>
+                    <td class="p-2 align-top">
+                      <div class="p-2.5 rounded-sm bg-surface-recessed border border-border">
+                        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">English Lit.</p>
+                        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Meera V. • STF-1019</p>
+                      </div>
+                    </td>
+                    <td class="p-2 align-top">
+                      <div class="p-2.5 rounded-sm bg-surface-recessed border border-border">
+                        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Mathematics</p>
+                        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Ananya R. • STF-1042</p>
+                      </div>
+                    </td>
+                    <td class="p-2 align-top">
+                      <div class="p-2.5 rounded-sm bg-surface-recessed border border-border">
+                        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Physics</p>
+                        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Vikram S. • STF-1071</p>
+                      </div>
+                    </td>
+                    <td class="p-2 align-top">
+                      <div class="p-2.5 rounded-sm bg-surface-recessed border border-border">
+                        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Mathematics</p>
+                        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Ananya R. • STF-1042</p>
+                      </div>
+                    </td>
+                    <td class="p-2 align-top">
+                      <div class="p-2.5 rounded-sm bg-surface-recessed border border-border">
+                        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Kannada</p>
+                        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Lakshmi N. • STF-1033</p>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Period 2 (Contains Highlighted UNSTAFFED Block) -->
+                  <tr>
+                    <td class="px-3 py-3 bg-surface-recessed border-r border-border align-top">
+                      <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">P2</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">09:15–10:00</p>
+                    </td>
+                    <td class="p-2 align-top">
+                      <div class="p-2.5 rounded-sm bg-surface-recessed border border-border">
+                        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Mathematics</p>
+                        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Ananya R. • STF-1042</p>
+                      </div>
+                    </td>
+                    <td class="p-2 align-top">
+                      <div class="p-2.5 rounded-sm bg-surface-recessed border border-border">
+                        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Chemistry</p>
+                        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Deepak K. • STF-1088</p>
+                      </div>
+                    </td>
+                    <!-- Highlighted UNSTAFFED Block -->
+                    <td class="p-2 align-top">
+                      <div id="unstaffed-slot-p2" class="p-2.5 rounded-sm bg-danger-container border-2 border-danger neu-raised-sm flex flex-col gap-1.5">
+                        <div class="flex items-center justify-between gap-1">
+                          <span id="unstaffed-badge-p2" class="px-2 py-0.5 rounded-full bg-danger text-on-danger font-label text-label-sm whitespace-nowrap">UNSTAFFED</span>
+                          <span class="font-label text-label-sm text-on-danger-container tabular-nums">Rm 204</span>
+                        </div>
+                        <p id="unstaffed-subject-p2" data-design-text-token="label-md" class="font-label text-label-md text-on-danger-container">Mathematics (8-A)</p>
+                        <p id="unstaffed-meta-p2" data-design-text-token="label-sm" class="font-label text-label-sm text-on-danger-container tabular-nums">Leave: STF-1042</p>
+                      </div>
+                    </td>
+                    <td class="p-2 align-top">
+                      <div class="p-2.5 rounded-sm bg-surface-recessed border border-border">
+                        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Social Studies</p>
+                        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Arvind P. • STF-1054</p>
+                      </div>
+                    </td>
+                    <td class="p-2 align-top">
+                      <div class="p-2.5 rounded-sm bg-surface-recessed border border-border">
+                        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Mathematics</p>
+                        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Ananya R. • STF-1042</p>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Period 3 -->
+                  <tr>
+                    <td class="px-3 py-3 bg-surface-recessed border-r border-border align-top">
+                      <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">P3</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">10:15–11:00</p>
+                    </td>
+                    <td class="p-2 align-top">
+                      <div class="p-2.5 rounded-sm bg-surface-recessed border border-border">
+                        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Computer Sci.</p>
+                        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Neha G. • STF-1112</p>
+                      </div>
+                    </td>
+                    <td class="p-2 align-top">
+                      <div class="p-2.5 rounded-sm bg-surface-recessed border border-border">
+                        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">English Lit.</p>
+                        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Meera V. • STF-1019</p>
+                      </div>
+                    </td>
+                    <td class="p-2 align-top">
+                      <div class="p-2.5 rounded-sm bg-surface-recessed border border-border">
+                        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Hindi</p>
+                        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Sunita R. • STF-1028</p>
+                      </div>
+                    </td>
+                    <td class="p-2 align-top">
+                      <div class="p-2.5 rounded-sm bg-surface-recessed border border-border">
+                        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Physics</p>
+                        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Vikram S. • STF-1071</p>
+                      </div>
+                    </td>
+                    <td class="p-2 align-top">
+                      <div class="p-2.5 rounded-sm bg-surface-recessed border border-border">
+                        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Biology</p>
+                        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Kavita B. • STF-1091</p>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Period 4 -->
+                  <tr>
+                    <td class="px-3 py-3 bg-surface-recessed border-r border-border align-top">
+                      <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">P4</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">11:00–11:45</p>
+                    </td>
+                    <td class="p-2 align-top">
+                      <div class="p-2.5 rounded-sm bg-surface-recessed border border-border">
+                        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Physics</p>
+                        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Vikram S. • STF-1071</p>
+                      </div>
+                    </td>
+                    <td class="p-2 align-top">
+                      <div class="p-2.5 rounded-sm bg-surface-recessed border border-border">
+                        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Kannada</p>
+                        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Lakshmi N. • STF-1033</p>
+                      </div>
+                    </td>
+                    <td class="p-2 align-top">
+                      <div class="p-2.5 rounded-sm bg-warning-container border border-warning">
+                        <div class="flex items-center justify-between gap-1 mb-1">
+                          <span class="px-2 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm whitespace-nowrap">COVERED</span>
+                        </div>
+                        <p data-design-text-token="label-md" class="font-label text-label-md text-on-warning-container">Math Lab (8-A)</p>
+                        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-warning-container tabular-nums">Sub: Priya N. (STF-1204)</p>
+                      </div>
+                    </td>
+                    <td class="p-2 align-top">
+                      <div class="p-2.5 rounded-sm bg-surface-recessed border border-border">
+                        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">English Lit.</p>
+                        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Meera V. • STF-1019</p>
+                      </div>
+                    </td>
+                    <td class="p-2 align-top">
+                      <div class="p-2.5 rounded-sm bg-surface-recessed border border-border">
+                        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Computer Sci.</p>
+                        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Neha G. • STF-1112</p>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Period 5 -->
+                  <tr>
+                    <td class="px-3 py-3 bg-surface-recessed border-r border-border align-top">
+                      <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">P5</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">12:30–13:15</p>
+                    </td>
+                    <td class="p-2 align-top">
+                      <div class="p-2.5 rounded-sm bg-surface-recessed border border-border">
+                        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Biology</p>
+                        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Kavita B. • STF-1091</p>
+                      </div>
+                    </td>
+                    <td class="p-2 align-top">
+                      <div class="p-2.5 rounded-sm bg-surface-recessed border border-border">
+                        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Social Studies</p>
+                        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Arvind P. • STF-1054</p>
+                      </div>
+                    </td>
+                    <td class="p-2 align-top">
+                      <div class="p-2.5 rounded-sm bg-surface-recessed border border-border">
+                        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Physical Ed.</p>
+                        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Suresh T. • STF-1062</p>
+                      </div>
+                    </td>
+                    <td class="p-2 align-top">
+                      <div class="p-2.5 rounded-sm bg-surface-recessed border border-border">
+                        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Chemistry</p>
+                        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Deepak K. • STF-1088</p>
+                      </div>
+                    </td>
+                    <td class="p-2 align-top">
+                      <div class="p-2.5 rounded-sm bg-surface-recessed border border-border">
+                        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Library</p>
+                        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Asha M. • STF-1011</p>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </main>
+
+        <!-- Right Slide-Over Substitute Pool Drawer (380px) -->
+        <aside id="sub-drawer" aria-label="Substitute Pool Drawer" class="w-full xl:w-96 shrink-0 bg-surface border-t xl:border-t-0 xl:border-l border-border p-gutter-lg flex flex-col justify-between gap-gutter-lg neu-raised">
+          <div class="flex flex-col gap-gutter-md">
+            <!-- Drawer Header -->
+            <header class="flex items-start justify-between gap-gutter-sm pb-gutter-md border-b border-border">
+              <div>
+                <span class="px-2 py-0.5 rounded-full bg-danger-container text-on-danger-container border border-border font-label text-label-sm tabular-nums">Wed P2 • 09:15–10:00</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mt-1.5">Assign Substitute</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Grade 8-A Mathematics • Room 204</p>
+              </div>
+              <button id="close-drawer-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close substitute pool drawer" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface text-on-surface-muted border border-border neu-btn-tactile hover:bg-surface-hover">
+                <span class="material-symbols-outlined text-title-md">close</span>
+              </button>
+            </header>
+
+            <!-- Substitute Pool List with Workload-Cap Bars -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Available Substitute Pool</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Cap: 24 periods/wk</span>
+              </div>
+
+              <!-- Candidate 1 (Selected / Recommended) -->
+              <label class="sub-candidate cursor-pointer block p-gutter-md rounded bg-surface-recessed border-2 border-primary neu-recessed transition-colors duration-state-change">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <input type="radio" name="substitute" value="Karthik M. (STF-1108)" checked class="text-primary focus:ring-primary">
+                    <div>
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Karthik M.</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">STF-1108 • Mathematics</p>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container border border-border font-label text-label-sm whitespace-nowrap">Recommended</span>
+                </div>
+                <div class="mt-2.5 flex flex-col gap-1">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Weekly Workload</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container tabular-nums">19 / 24 (+1 Sub)</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface border border-border overflow-hidden">
+                    <div class="h-full bg-success rounded-full" style="width: 79%;"></div>
+                  </div>
+                </div>
+              </label>
+
+              <!-- Candidate 2 (Near Cap) -->
+              <label class="sub-candidate cursor-pointer block p-gutter-md rounded bg-surface border border-border neu-raised-sm hover:bg-surface-hover transition-colors duration-state-change">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <input type="radio" name="substitute" value="Priya Nair (STF-1204)" class="text-primary focus:ring-primary">
+                    <div>
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Priya Nair</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">STF-1204 • Physics / Math</p>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container border border-border font-label text-label-sm whitespace-nowrap">Near Cap</span>
+                </div>
+                <div class="mt-2.5 flex flex-col gap-1">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Weekly Workload</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-warning-container tabular-nums">22 / 24 periods</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-recessed border border-border overflow-hidden">
+                    <div class="h-full bg-warning rounded-full" style="width: 92%;"></div>
+                  </div>
+                </div>
+              </label>
+
+              <!-- Candidate 3 (At Cap / Disabled) -->
+              <div class="p-gutter-md rounded bg-surface-recessed border border-border">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <input type="radio" name="substitute" disabled class="text-on-surface-subtle cursor-not-allowed">
+                    <div>
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Rohan Hegde</p>
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">STF-1156 • Mathematics</p>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-danger-container text-on-danger-container border border-border font-label text-label-sm whitespace-nowrap">At Cap</span>
+                </div>
+                <div class="mt-2.5 flex flex-col gap-1">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Weekly Workload</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-danger-container tabular-nums">24 / 24 periods</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface border border-border overflow-hidden">
+                    <div class="h-full bg-danger rounded-full" style="width: 100%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Preview Card: Extra Coverage Allowance vs. LOP -->
+          <div class="flex flex-col gap-gutter-md">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-recessed border border-border rounded-md p-gutter-md neu-recessed flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-2">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Payroll Impact Preview</h3>
+                <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">payments</span>
+              </header>
+
+              <div class="flex flex-col gap-2 pt-1">
+                <div class="flex items-center justify-between gap-2 bg-surface border border-border rounded-sm px-3 py-2">
+                  <div>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Extra Coverage Allowance</p>
+                    <p id="preview-sub-meta" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Karthik M. (STF-1108) • &gt;18p</p>
+                  </div>
+                  <span id="preview-sub-allowance" data-design-text-token="title-md" class="font-title text-title-md text-on-success-container tabular-nums">+₹450</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 bg-surface border border-border rounded-sm px-3 py-2">
+                  <div>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Absentee Leave vs. LOP</p>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">CL Covered (If LOP: -₹2,180)</p>
+                  </div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹0 LOP</span>
+                </div>
+              </div>
+            </article>
+
+            <button id="confirm-sub-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary border border-primary neu-btn-primary hover:bg-on-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Confirm Substitution &amp; Post</span>
+            </button>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('sidebar-toggle');
+      const sidebar = document.getElementById('sidebar-rail');
+      const toggleIcon = document.getElementById('sidebar-toggle-icon');
+      const labels = document.querySelectorAll('.sidebar-label');
+      let collapsed = false;
+
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', function () {
+          collapsed = !collapsed;
+          if (collapsed) {
+            sidebar.classList.remove('w-60');
+            sidebar.classList.add('w-20');
+            toggleIcon.textContent = 'dock_to_left';
+            labels.forEach(function (el) { el.classList.add('hidden'); });
+          } else {
+            sidebar.classList.remove('w-20');
+            sidebar.classList.add('w-60');
+            toggleIcon.textContent = 'dock_to_right';
+            labels.forEach(function (el) { el.classList.remove('hidden'); });
+          }
+        });
+      }
+
+      const drawer = document.getElementById('sub-drawer');
+      const openDrawerBtn = document.getElementById('toggle-drawer-btn');
+      const closeDrawerBtn = document.getElementById('close-drawer-btn');
+
+      if (openDrawerBtn && drawer) {
+        openDrawerBtn.addEventListener('click', function () {
+          drawer.classList.toggle('hidden');
+        });
+      }
+      if (closeDrawerBtn && drawer) {
+        closeDrawerBtn.addEventListener('click', function () {
+          drawer.classList.add('hidden');
+        });
+      }
+
+      const radios = document.querySelectorAll('input[name="substitute"]:not(:disabled)');
+      const candidateCards = document.querySelectorAll('.sub-candidate');
+      const previewMeta = document.getElementById('preview-sub-meta');
+      const previewAllowance = document.getElementById('preview-sub-allowance');
+
+      radios.forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          candidateCards.forEach(function (card) {
+            card.classList.remove('bg-surface-recessed', 'border-2', 'border-primary', 'neu-recessed');
+            card.classList.add('bg-surface', 'border', 'border-border', 'neu-raised-sm');
+          });
+          const activeCard = radio.closest('.sub-candidate');
+          if (activeCard) {
+            activeCard.classList.remove('bg-surface', 'border', 'border-border', 'neu-raised-sm');
+            activeCard.classList.add('bg-surface-recessed', 'border-2', 'border-primary', 'neu-recessed');
+          }
+          if (previewMeta && previewAllowance) {
+            if (radio.value.indexOf('Priya') !== -1) {
+              previewMeta.textContent = 'Priya Nair (STF-1204) • Near Cap';
+              previewAllowance.textContent = '+₹600';
+            } else {
+              previewMeta.textContent = 'Karthik M. (STF-1108) • >18p';
+              previewAllowance.textContent = '+₹450';
+            }
+          }
+        });
+      });
+
+      const confirmBtn = document.getElementById('confirm-sub-btn');
+      const slot = document.getElementById('unstaffed-slot-p2');
+      const badge = document.getElementById('unstaffed-badge-p2');
+      const subject = document.getElementById('unstaffed-subject-p2');
+      const meta = document.getElementById('unstaffed-meta-p2');
+
+      if (confirmBtn && slot && badge && subject && meta) {
+        confirmBtn.addEventListener('click', function () {
+          const selected = document.querySelector('input[name="substitute"]:checked');
+          const subName = selected ? selected.value : 'Karthik M. (STF-1108)';
+
+          slot.classList.remove('bg-danger-container', 'border-danger');
+          slot.classList.add('bg-success-container', 'border-success');
+          badge.classList.remove('bg-danger', 'text-on-danger');
+          badge.classList.add('bg-success', 'text-on-success');
+          badge.textContent = 'COVERED';
+
+          subject.classList.remove('text-on-danger-container');
+          subject.classList.add('text-on-success-container');
+          meta.classList.remove('text-on-danger-container');
+          meta.classList.add('text-on-success-container');
+          meta.textContent = 'Sub: ' + subName;
+
+          const btnLabel = confirmBtn.querySelector('span[data-design-text-token]');
+          if (btnLabel) btnLabel.textContent = 'Substitution Posted';
+          confirmBtn.disabled = true;
+          confirmBtn.classList.remove('bg-primary', 'border-primary');
+          confirmBtn.classList.add('bg-success', 'border-success', 'cursor-not-allowed');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

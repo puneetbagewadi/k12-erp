@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Competency Marks &amp; NEP 2020 HPC — Bengaluru K-12 Trust</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#E9EEF5',
+        'surface': '#EFF3F9',
+        'surface-recessed': '#E2E8F2',
+        'surface-hover': '#F4F7FC',
+        'on-surface': '#171C21',
+        'on-surface-muted': '#42474D',
+        'on-surface-subtle': '#595F65',
+        'border': '#D6DFEC',
+        'border-strong': '#C2C7CE',
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#05297A',
+        'secondary': '#0F766E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CCFBF1',
+        'on-secondary-container': '#003733',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003916',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#532200',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .neu-raised {
+      box-shadow: -4px -4px 10px rgba(255, 255, 255, 0.85), 4px 4px 10px rgba(148, 163, 184, 0.30);
+    }
+    .neu-recessed {
+      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.32), inset -2px -2px 5px rgba(255, 255, 255, 0.80);
+    }
+    .neu-btn-tactile {
+      box-shadow: -2px -2px 6px rgba(255, 255, 255, 0.85), 2px 2px 6px rgba(148, 163, 184, 0.28);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-canvas flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar with Optimistic Save Status -->
+    <header class="bg-surface border-b border-border px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <h1 class="font-title text-title-md text-on-surface leading-tight">Marks &amp; NEP 2020 HPC</h1>
+        <p class="font-label text-label-sm text-on-surface-subtle">CCE Competency Entry</p>
+      </div>
+      <span id="save-status-pill" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container border border-border font-label text-label-sm whitespace-nowrap shrink-0 tabular-nums">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">cloud_done</span>
+        <span>Synced v3 • Auto-saved</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-3.5 py-3.5 flex flex-col gap-3.5">
+
+      <!-- Term & Subject Selector Pills + Progress Bar -->
+      <section aria-label="Assessment Context and Progress" class="bg-surface border border-border rounded-md p-3.5 neu-raised flex flex-col gap-2.5">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container border border-border font-label text-label-sm">Term 1</span>
+          <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container border border-border font-label text-label-sm">Science</span>
+          <span class="px-2.5 py-1 rounded-full bg-surface-recessed text-on-surface border border-border font-label text-label-sm">Grade 8-B</span>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-label text-label-sm text-on-surface-muted">28 / 32 Students Graded</span>
+            <span class="font-label text-label-sm text-primary tabular-nums font-semibold">87.5%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-surface-recessed border border-border overflow-hidden">
+            <div class="h-full bg-primary rounded-full" style="width: 87.5%;"></div>
+          </div>
+        </div>
+
+        <button id="hpc-preview-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-recessed text-primary border border-border neu-btn-tactile font-label text-label-sm hover:bg-surface-hover">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">analytics</span>
+          <span>Preview 360° HPC Report</span>
+        </button>
+
+        <div id="hpc-preview-banner" class="hidden bg-primary-container border border-border rounded p-2.5 text-on-primary-container font-body text-body-sm">
+          360° Holistic Progress Card ready: Teacher Rubric + Peer Review + Self-Evaluation bundled for Term 1.
+        </div>
+      </section>
+
+      <!-- Student Assessment Cards -->
+      <section aria-label="Student Assessment List" class="flex flex-col gap-3">
+
+        <!-- Student 1 -->
+        <article class="bg-surface border border-border rounded-md p-3 neu-raised flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-title text-title-md text-on-surface truncate">Aarav Deshmukh</p>
+              <p class="font-label text-label-sm text-on-surface-subtle tabular-nums">Roll #01 • STU-4082</p>
+            </div>
+            <div class="flex items-center gap-1 bg-surface-recessed border border-border rounded px-2.5 py-1 neu-recessed shrink-0">
+              <span class="font-title text-title-md text-primary tabular-nums font-semibold">46</span>
+              <span class="font-label text-label-sm text-on-surface-subtle tabular-nums">/ 50</span>
+            </div>
+          </div>
+
+          <div class="rubric-group grid grid-cols-3 gap-1.5 p-1 rounded bg-surface-recessed border border-border neu-recessed">
+            <button type="button" class="rubric-btn py-1 rounded-sm font-label text-label-sm text-on-surface-muted">Emerging</button>
+            <button type="button" class="rubric-btn py-1 rounded-sm font-label text-label-sm text-on-surface-muted">Developing</button>
+            <button type="button" class="rubric-btn py-1 rounded-sm bg-success text-on-success font-label text-label-sm">Proficient</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">group</span>
+              <span>Peer Review ✓</span>
+            </span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">edit_note</span>
+              <span>Self-Eval Logged</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Student 2 -->
+        <article class="bg-surface border border-border rounded-md p-3 neu-raised flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-title text-title-md text-on-surface truncate">Diya Sharma</p>
+              <p class="font-label text-label-sm text-on-surface-subtle tabular-nums">Roll #02 • STU-4109</p>
+            </div>
+            <div class="flex items-center gap-1 bg-surface-recessed border border-border rounded px-2.5 py-1 neu-recessed shrink-0">
+              <span class="font-title text-title-md text-primary tabular-nums font-semibold">34</span>
+              <span class="font-label text-label-sm text-on-surface-subtle tabular-nums">/ 50</span>
+            </div>
+          </div>
+
+          <div class="rubric-group grid grid-cols-3 gap-1.5 p-1 rounded bg-surface-recessed border border-border neu-recessed">
+            <button type="button" class="rubric-btn py-1 rounded-sm font-label text-label-sm text-on-surface-muted">Emerging</button>
+            <button type="button" class="rubric-btn py-1 rounded-sm bg-warning text-on-warning font-label text-label-sm">Developing</button>
+            <button type="button" class="rubric-btn py-1 rounded-sm font-label text-label-sm text-on-surface-muted">Proficient</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-recessed text-on-surface-muted border border-border font-label text-label-sm">
+              <span>Peer Review Pending</span>
+            </span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+              <span>Self-Eval Logged</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Student 3 -->
+        <article class="bg-surface border border-border rounded-md p-3 neu-raised flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-title text-title-md text-on-surface truncate">Anvi Nair</p>
+              <p class="font-label text-label-sm text-on-surface-subtle tabular-nums">Roll #03 • STU-4215</p>
+            </div>
+            <div class="flex items-center gap-1 bg-surface-recessed border border-border rounded px-2.5 py-1 neu-recessed shrink-0">
+              <span class="font-title text-title-md text-primary tabular-nums font-semibold">41</span>
+              <span class="font-label text-label-sm text-on-surface-subtle tabular-nums">/ 50</span>
+            </div>
+          </div>
+
+          <div class="rubric-group grid grid-cols-3 gap-1.5 p-1 rounded bg-surface-recessed border border-border neu-recessed">
+            <button type="button" class="rubric-btn py-1 rounded-sm font-label text-label-sm text-on-surface-muted">Emerging</button>
+            <button type="button" class="rubric-btn py-1 rounded-sm font-label text-label-sm text-on-surface-muted">Developing</button>
+            <button type="button" class="rubric-btn py-1 rounded-sm bg-success text-on-success font-label text-label-sm">Proficient</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+              <span>Peer Review ✓</span>
+            </span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+              <span>Self-Eval Logged</span>
+            </span>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- 4-Tab Bottom Navigation (Home, Classes, Marks, ESS) -->
+    <nav aria-label="Mobile Bottom Navigation" class="bg-surface border-t border-border px-3 py-2 grid grid-cols-4 gap-1.5">
+      <a href="../mobile-teacher-attendance/TeacherMorningRollCall.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded text-on-surface-muted hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../mobile-schedule/MobileScheduleView.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded text-on-surface-muted hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_view_day</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Classes</span>
+      </a>
+      <a href="#marks" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded bg-surface-recessed text-primary border border-border neu-recessed">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">grading</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Marks</span>
+      </a>
+      <a href="../mobile-profile/MobileProfileView.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded text-on-surface-muted hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">ESS</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const hpcBtn = document.getElementById('hpc-preview-btn');
+      const hpcBanner = document.getElementById('hpc-preview-banner');
+      if (hpcBtn && hpcBanner) {
+        hpcBtn.addEventListener('click', function () {
+          hpcBanner.classList.toggle('hidden');
+        });
+      }
+
+      document.querySelectorAll('.rubric-group').forEach(function (group) {
+        const btns = group.querySelectorAll('.rubric-btn');
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            btns.forEach(function (b) {
+              b.classList.remove('bg-success', 'text-on-success', 'bg-warning', 'text-on-warning', 'bg-primary', 'text-on-primary');
+              b.classList.add('text-on-surface-muted');
+            });
+            btn.classList.remove('text-on-surface-muted');
+            if (btn.textContent === 'Proficient') btn.classList.add('bg-success', 'text-on-success');
+            else if (btn.textContent === 'Developing') btn.classList.add('bg-warning', 'text-on-warning');
+            else btn.classList.add('bg-primary', 'text-on-primary');
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

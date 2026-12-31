@@ -1,0 +1,617 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admissions CRM &amp; Inquiry Pipeline — Bengaluru K-12 Trust</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#E9EEF5',
+        'surface': '#EFF3F9',
+        'surface-recessed': '#E2E8F2',
+        'surface-hover': '#F4F7FC',
+        'on-surface': '#171C21',
+        'on-surface-muted': '#42474D',
+        'on-surface-subtle': '#595F65',
+        'border': '#D6DFEC',
+        'border-strong': '#C2C7CE',
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#05297A',
+        'secondary': '#0F766E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CCFBF1',
+        'on-secondary-container': '#003733',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003916',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#532200',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .neu-raised {
+      box-shadow: -5px -5px 12px rgba(255, 255, 255, 0.85), 5px 5px 14px rgba(148, 163, 184, 0.30);
+    }
+    .neu-raised-sm {
+      box-shadow: -3px -3px 7px rgba(255, 255, 255, 0.85), 3px 3px 8px rgba(148, 163, 184, 0.28);
+    }
+    .neu-recessed {
+      box-shadow: inset 3px 3px 6px rgba(148, 163, 184, 0.32), inset -3px -3px 6px rgba(255, 255, 255, 0.80);
+    }
+    .neu-btn-primary {
+      box-shadow: -2px -2px 6px rgba(255, 255, 255, 0.65), 3px 3px 8px rgba(30, 58, 138, 0.28);
+    }
+    .neu-btn-primary:active:not(:disabled) {
+      box-shadow: inset 2px 2px 5px rgba(5, 41, 122, 0.45);
+    }
+    .neu-btn-tactile {
+      box-shadow: -3px -3px 7px rgba(255, 255, 255, 0.85), 3px 3px 8px rgba(148, 163, 184, 0.28);
+    }
+    .neu-btn-tactile:active:not(:disabled) {
+      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.35), inset -2px -2px 5px rgba(255, 255, 255, 0.8);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Navigation Rail (240px, collapsible) -->
+    <aside id="sidebar-rail" class="w-60 shrink-0 min-h-[1024px] bg-surface border-r border-border flex flex-col justify-between p-gutter-md transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs pt-1">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0 neu-btn-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance</span>
+            </div>
+            <div class="sidebar-label min-w-0">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight">Bengaluru K-12</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Trust ERP &amp; HRMS</p>
+            </div>
+          </div>
+          <button id="sidebar-toggle" type="button" aria-label="Collapse navigation rail" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface text-on-surface-muted border border-border neu-btn-tactile hover:bg-surface-hover shrink-0">
+            <span id="sidebar-toggle-icon" class="material-symbols-outlined text-title-md">dock_to_right</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-1.5">
+          <a href="../command-overview/MultiCampusCommandOverview.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Command Overview</span>
+          </a>
+          <a href="#admissions" aria-current="page" class="flex items-center gap-gutter-md px-3 py-2.5 rounded bg-surface-recessed text-primary border border-border neu-recessed transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Admissions CRM</span>
+          </a>
+          <a href="../student-directory/StudentDirectoryTCClearance.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Student Directory</span>
+          </a>
+          <a href="../fee-treasury/FeeTreasuryTallyReconciliation.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Fee &amp; Razorpay Ledger</span>
+          </a>
+          <a href="../hrms-payroll/HRMSPayrollConsole.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Staff HRMS &amp; Payroll</span>
+          </a>
+          <a href="../timetable-substitution/TimetableSubstitution.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">event_repeat</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Substitution Grid</span>
+          </a>
+          <a href="../campus-operations/CampusOperationsSafety.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">directions_bus</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Campus Ops &amp; Safety</span>
+          </a>
+          <a href="../fee-treasury/FeeTreasuryTallyReconciliation.html" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">sync_alt</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">TallyPrime Sync</span>
+            </span>
+            <span class="sidebar-label inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-warning-container text-on-warning-container border border-border tabular-nums font-label text-label-sm">3</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="bg-surface-recessed border border-border rounded p-gutter-sm neu-recessed flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 font-label text-label-md font-semibold">MI</div>
+        <div class="sidebar-label min-w-0">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Meenakshi Iyer</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Trust CFO • STF-0001</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Compact Top Utility Bar -->
+      <header class="bg-surface border-b border-border px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-xs bg-surface-recessed border border-border rounded-sm px-2.5 py-1.5 neu-recessed">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">apartment</span>
+            <label for="campus-switcher" class="sr-only">Campus or Tenant Switcher</label>
+            <select id="campus-switcher" class="bg-transparent border-0 p-0 pr-6 font-label text-label-md text-on-surface focus:ring-0 cursor-pointer">
+              <option value="trust-hq" selected>Trust HQ (All 4 Campuses)</option>
+              <option value="campus-a">Indiranagar Campus A</option>
+              <option value="campus-b">Whitefield Campus B</option>
+              <option value="campus-c">Jayanagar Campus C</option>
+              <option value="campus-d">Yelahanka Campus D</option>
+            </select>
+          </div>
+
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-border neu-raised-sm font-label text-label-md text-primary tabular-nums">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_today</span>
+            <span>AY 2026–27</span>
+          </span>
+
+          <div class="flex items-center gap-gutter-xs bg-surface border border-border rounded-sm px-2.5 py-1.5 neu-raised-sm">
+            <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">admin_panel_settings</span>
+            <span class="font-label text-label-sm text-on-surface-subtle">Role:</span>
+            <select aria-label="Role Switcher" class="bg-transparent border-0 p-0 pr-6 font-label text-label-md text-on-surface focus:ring-0 cursor-pointer">
+              <option value="admissions-head" selected>Admissions Head</option>
+              <option value="principal">Principal</option>
+              <option value="cfo">CFO</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-on-surface-subtle text-title-md absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input id="inquiry-search" type="search" placeholder="Search Inquiry ID, Student, Grade..." class="w-64 pl-9 pr-3 py-1.5 rounded-sm bg-surface-recessed border border-border neu-recessed font-body text-body-sm text-on-surface placeholder:text-on-surface-subtle focus:outline-none focus:ring-2 focus:ring-primary">
+          </div>
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-warning-container text-on-warning-container border border-border neu-btn-tactile">
+            <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+            <span class="font-label text-label-md tabular-nums">Sync: 3 Queued</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-page-margin flex flex-col gap-section">
+
+        <!-- Page Header -->
+        <section class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Admissions CRM &amp; Inquiry Pipeline</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted mt-0.5">
+              6-stage enrollment funnel for AY 2026–27 with automated Student Master &amp; RFID provisioning
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-surface text-on-surface border border-border neu-btn-tactile font-label text-label-md hover:bg-surface-hover">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+              <span>Import Walk-In CSV</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-primary text-on-primary border border-primary neu-btn-primary font-label text-label-md hover:bg-on-primary-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span>New Inquiry</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Top 4 Soft-Extruded KPI Cards -->
+        <section aria-label="Admissions Pipeline KPIs" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="h-full bg-surface border border-border rounded-md p-gutter-lg neu-raised flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-label text-label-md text-on-surface-muted">Total Inquiries</h2>
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">contact_page</span>
+            </header>
+            <div class="bg-surface-recessed border border-border rounded px-gutter-md py-gutter-sm neu-recessed">
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums">1,284</p>
+            </div>
+            <p class="font-body text-body-sm text-on-success-container tabular-nums">+14.2% vs AY 2025–26</p>
+          </article>
+
+          <article class="h-full bg-surface border border-border rounded-md p-gutter-lg neu-raised flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-label text-label-md text-on-surface-muted">Forms Verified</h2>
+              <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">task_alt</span>
+            </header>
+            <div class="bg-surface-recessed border border-border rounded px-gutter-md py-gutter-sm neu-recessed">
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums">846</p>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-subtle tabular-nums">65.9% KYC &amp; Birth Cert OK</p>
+          </article>
+
+          <article class="h-full bg-surface border border-border rounded-md p-gutter-lg neu-raised flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-label text-label-md text-on-surface-muted">Merit Shortlisted</h2>
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">workspace_premium</span>
+            </header>
+            <div class="bg-surface-recessed border border-border rounded px-gutter-md py-gutter-sm neu-recessed">
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums">412</p>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-subtle tabular-nums">Entrance Avg: 84.5% • 38 Sibling</p>
+          </article>
+
+          <article class="h-full bg-surface border border-border rounded-md p-gutter-lg neu-raised flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-label text-label-md text-on-surface-muted">Fee Cleared &amp; Enrolled</h2>
+              <span class="material-symbols-outlined text-success text-headline-md" aria-hidden="true">how_to_reg</span>
+            </header>
+            <div class="bg-surface-recessed border border-border rounded px-gutter-md py-gutter-sm neu-recessed">
+              <p id="enrolled-kpi-count" class="font-headline text-headline-lg text-on-success-container tabular-nums">318</p>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-subtle tabular-nums">₹2.48 Cr Term 1 Settled</p>
+          </article>
+        </section>
+
+        <!-- Main Split: Left 8-col 6-Stage Kanban Pipeline | Right 4-col Convert to Student Master Drawer -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left 8-col: 6-Column Kanban / Stage-Progression Board -->
+          <div class="xl:col-span-8 bg-surface border border-border rounded-md p-gutter-lg neu-raised flex flex-col gap-gutter-md min-w-0">
+            <header class="flex flex-wrap items-center justify-between gap-2 pb-gutter-sm border-b border-border">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">Stage-Progression Board</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">Click any shortlisted or fee-cleared applicant to convert into Student Master</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container border border-border font-label text-label-sm tabular-nums">6 Stages</span>
+              </div>
+            </header>
+
+            <!-- Horizontal Scrollable 6-Column Kanban -->
+            <div class="overflow-x-auto pb-2">
+              <div class="grid grid-cols-6 gap-3 min-w-[1260px]">
+
+                <!-- Stage 1: Inquiry -->
+                <div class="bg-surface-recessed border border-border rounded p-2.5 neu-recessed flex flex-col gap-2.5">
+                  <div class="flex items-center justify-between px-1">
+                    <span class="font-label text-label-md text-on-surface font-semibold">1. Inquiry</span>
+                    <span class="px-2 py-0.5 rounded-full bg-surface border border-border font-label text-label-sm text-on-surface-muted tabular-nums">214</span>
+                  </div>
+                  <article class="applicant-card bg-surface border border-border rounded-sm p-2.5 neu-raised-sm flex flex-col gap-1.5 cursor-pointer hover:bg-surface-hover" data-id="INQ-26-4108" data-name="Rohan Deshpande" data-grade="Grade 2 • CBSE" data-campus="Indiranagar Campus A" data-roll="2A-019" data-stuid="STU-BLR-4918" data-fee="₹42,000">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-sm text-primary tabular-nums">INQ-26-4108</span>
+                      <span class="px-1.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Docs Pending</span>
+                    </div>
+                    <p class="font-title text-title-md text-on-surface">Rohan Deshpande</p>
+                    <p class="font-body text-body-sm text-on-surface-muted">Grade 2 • CBSE</p>
+                    <div class="flex flex-wrap gap-1 pt-1">
+                      <span class="px-1.5 py-0.5 rounded bg-surface-recessed border border-border font-label text-label-sm text-on-surface-subtle">Walk-in</span>
+                    </div>
+                  </article>
+
+                  <article class="applicant-card bg-surface border border-border rounded-sm p-2.5 neu-raised-sm flex flex-col gap-1.5 cursor-pointer hover:bg-surface-hover" data-id="INQ-26-4112" data-name="Meera Krishnan" data-grade="UKG • Montessori" data-campus="Whitefield Campus B" data-roll="UKG-B12" data-stuid="STU-BLR-4921" data-fee="₹38,500">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-sm text-primary tabular-nums">INQ-26-4112</span>
+                      <span class="px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Sibling</span>
+                    </div>
+                    <p class="font-title text-title-md text-on-surface">Meera Krishnan</p>
+                    <p class="font-body text-body-sm text-on-surface-muted">UKG • Montessori</p>
+                    <div class="flex flex-wrap gap-1 pt-1">
+                      <span class="px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-sm">Bus R-08</span>
+                    </div>
+                  </article>
+                </div>
+
+                <!-- Stage 2: Form & Docs -->
+                <div class="bg-surface-recessed border border-border rounded p-2.5 neu-recessed flex flex-col gap-2.5">
+                  <div class="flex items-center justify-between px-1">
+                    <span class="font-label text-label-md text-on-surface font-semibold">2. Form &amp; Docs</span>
+                    <span class="px-2 py-0.5 rounded-full bg-surface border border-border font-label text-label-sm text-on-surface-muted tabular-nums">168</span>
+                  </div>
+                  <article class="applicant-card bg-surface border border-border rounded-sm p-2.5 neu-raised-sm flex flex-col gap-1.5 cursor-pointer hover:bg-surface-hover" data-id="INQ-26-3994" data-name="Kabir Malhotra" data-grade="Grade 6 • CBSE" data-campus="Whitefield Campus B" data-roll="6B-024" data-stuid="STU-BLR-4915" data-fee="₹51,200">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-sm text-primary tabular-nums">INQ-26-3994</span>
+                      <span class="px-1.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">KYC Verified</span>
+                    </div>
+                    <p class="font-title text-title-md text-on-surface">Kabir Malhotra</p>
+                    <p class="font-body text-body-sm text-on-surface-muted">Grade 6 • CBSE</p>
+                    <div class="flex flex-wrap gap-1 pt-1">
+                      <span class="px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-sm">Transport</span>
+                    </div>
+                  </article>
+
+                  <article class="applicant-card bg-surface border border-border rounded-sm p-2.5 neu-raised-sm flex flex-col gap-1.5 cursor-pointer hover:bg-surface-hover" data-id="INQ-26-4001" data-name="Diya Sengupta" data-grade="Grade 9 • ICSE" data-campus="Jayanagar Campus C" data-roll="9A-011" data-stuid="STU-BLR-4916" data-fee="₹58,000">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-sm text-primary tabular-nums">INQ-26-4001</span>
+                      <span class="px-1.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">TC Awaited</span>
+                    </div>
+                    <p class="font-title text-title-md text-on-surface">Diya Sengupta</p>
+                    <p class="font-body text-body-sm text-on-surface-muted">Grade 9 • ICSE</p>
+                    <div class="flex flex-wrap gap-1 pt-1">
+                      <span class="px-1.5 py-0.5 rounded bg-surface-recessed border border-border font-label text-label-sm text-on-surface-subtle">Hostel Req</span>
+                    </div>
+                  </article>
+                </div>
+
+                <!-- Stage 3: Entrance Assessment -->
+                <div class="bg-surface-recessed border border-border rounded p-2.5 neu-recessed flex flex-col gap-2.5">
+                  <div class="flex items-center justify-between px-1">
+                    <span class="font-label text-label-md text-on-surface font-semibold">3. Assessment</span>
+                    <span class="px-2 py-0.5 rounded-full bg-surface border border-border font-label text-label-sm text-on-surface-muted tabular-nums">92</span>
+                  </div>
+                  <article class="applicant-card bg-surface border border-border rounded-sm p-2.5 neu-raised-sm flex flex-col gap-1.5 cursor-pointer hover:bg-surface-hover" data-id="INQ-26-3920" data-name="Vihaan Shetty" data-grade="Grade 8 • CBSE" data-campus="Indiranagar Campus A" data-roll="8C-015" data-stuid="STU-BLR-4914" data-fee="₹54,500">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-sm text-primary tabular-nums">INQ-26-3920</span>
+                      <span class="px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Test: 02 Jan</span>
+                    </div>
+                    <p class="font-title text-title-md text-on-surface">Vihaan Shetty</p>
+                    <p class="font-body text-body-sm text-on-surface-muted">Grade 8 • CBSE</p>
+                    <div class="flex flex-wrap gap-1 pt-1">
+                      <span class="px-1.5 py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm">Docs OK</span>
+                    </div>
+                  </article>
+                </div>
+
+                <!-- Stage 4: Merit List -->
+                <div class="bg-surface-recessed border border-border rounded p-2.5 neu-recessed flex flex-col gap-2.5">
+                  <div class="flex items-center justify-between px-1">
+                    <span class="font-label text-label-md text-on-surface font-semibold">4. Merit List</span>
+                    <span class="px-2 py-0.5 rounded-full bg-surface border border-border font-label text-label-sm text-on-surface-muted tabular-nums">74</span>
+                  </div>
+                  <article class="applicant-card bg-surface border border-border rounded-sm p-2.5 neu-raised-sm flex flex-col gap-1.5 cursor-pointer hover:bg-surface-hover" data-id="INQ-26-3865" data-name="Ishaan Verma" data-grade="Grade 5 • CBSE" data-campus="Yelahanka Campus D" data-roll="5A-032" data-stuid="STU-BLR-4913" data-fee="₹46,800">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-sm text-primary tabular-nums">INQ-26-3865</span>
+                      <span class="px-1.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">91% Score</span>
+                    </div>
+                    <p class="font-title text-title-md text-on-surface">Ishaan Verma</p>
+                    <p class="font-body text-body-sm text-on-surface-muted">Grade 5 • CBSE</p>
+                    <div class="flex flex-wrap gap-1 pt-1">
+                      <span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary-container font-label text-label-sm">Sibling</span>
+                      <span class="px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-sm">Bus R-14</span>
+                    </div>
+                  </article>
+                </div>
+
+                <!-- Stage 5: Fee Clearance (Active Selection) -->
+                <div class="bg-surface-recessed border border-border rounded p-2.5 neu-recessed flex flex-col gap-2.5">
+                  <div class="flex items-center justify-between px-1">
+                    <span class="font-label text-label-md text-primary font-semibold">5. Fee Clearance</span>
+                    <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">42</span>
+                  </div>
+                  <article class="applicant-card bg-primary-container border-2 border-primary rounded-sm p-2.5 neu-raised-sm flex flex-col gap-1.5 cursor-pointer" data-id="INQ-26-3814" data-name="Ananya Kulkarni" data-grade="Grade 4 • CBSE" data-campus="Whitefield Campus B" data-roll="4B-028" data-stuid="STU-BLR-4912" data-fee="₹48,500">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-sm text-on-primary-container font-semibold tabular-nums">INQ-26-3814</span>
+                      <span class="px-1.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Ready</span>
+                    </div>
+                    <p class="font-title text-title-md text-on-primary-container">Ananya Kulkarni</p>
+                    <p class="font-body text-body-sm text-on-primary-container">Grade 4 • CBSE</p>
+                    <div class="flex flex-wrap gap-1 pt-1">
+                      <span class="px-1.5 py-0.5 rounded bg-surface text-primary font-label text-label-sm">Sibling</span>
+                      <span class="px-1.5 py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm">Docs OK</span>
+                    </div>
+                  </article>
+                </div>
+
+                <!-- Stage 6: Enrolled -->
+                <div class="bg-surface-recessed border border-border rounded p-2.5 neu-recessed flex flex-col gap-2.5">
+                  <div class="flex items-center justify-between px-1">
+                    <span class="font-label text-label-md text-on-success-container font-semibold">6. Enrolled</span>
+                    <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">318</span>
+                  </div>
+                  <article class="applicant-card bg-surface border border-border rounded-sm p-2.5 neu-raised-sm flex flex-col gap-1.5 cursor-pointer hover:bg-surface-hover" data-id="INQ-26-3740" data-name="Siddharth Nair" data-grade="Grade 7 • CBSE" data-campus="Indiranagar Campus A" data-roll="7A-014" data-stuid="STU-BLR-4909" data-fee="₹52,400">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-sm text-on-success-container tabular-nums">STU-BLR-4909</span>
+                      <span class="px-1.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Enrolled</span>
+                    </div>
+                    <p class="font-title text-title-md text-on-surface">Siddharth Nair</p>
+                    <p class="font-body text-body-sm text-on-surface-muted">Grade 7 • CBSE</p>
+                    <div class="flex flex-wrap gap-1 pt-1">
+                      <span class="px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-sm">RFID Queued</span>
+                    </div>
+                  </article>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 4-col: Slide-Over Drawer for "Convert to Student Master" -->
+          <aside aria-label="Convert to Student Master Drawer" class="xl:col-span-4 bg-surface border border-border rounded-md p-gutter-lg neu-raised flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-2 pb-gutter-sm border-b border-border">
+              <div>
+                <span id="drawer-inq-pill" class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container border border-border font-label text-label-sm tabular-nums">INQ-26-3814</span>
+                <h2 class="font-headline text-headline-md text-on-surface mt-1.5">Convert to Student Master</h2>
+                <p id="drawer-student-meta" class="font-body text-body-sm text-on-surface-muted">Ananya Kulkarni • Grade 4 • CBSE</p>
+              </div>
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">badge</span>
+            </header>
+
+            <!-- Automated Roll Number & Student_ID Preview -->
+            <div class="bg-surface-recessed border border-border rounded p-gutter-md neu-recessed flex flex-col gap-2">
+              <p class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Auto-Generated Master Identifiers</p>
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-subtle">Student_ID</span>
+                <span id="preview-student-id" class="font-title text-title-md text-primary tabular-nums font-semibold">STU-BLR-4912</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-subtle">Assigned Roll Number</span>
+                <span id="preview-roll-no" class="font-title text-title-md text-on-surface tabular-nums font-semibold">4B-028</span>
+              </div>
+              <div class="flex items-center justify-between pt-1.5 border-t border-border">
+                <span class="font-label text-label-sm text-on-surface-subtle">Assigned Campus</span>
+                <span id="preview-campus" class="font-label text-label-sm text-on-surface">Whitefield Campus B</span>
+              </div>
+            </div>
+
+            <!-- Fee Schedule Trigger & RFID Card Print Queue Toggle -->
+            <div class="flex flex-col gap-2.5">
+              <label class="bg-surface border border-border rounded p-3 neu-raised-sm flex items-center justify-between gap-3 cursor-pointer">
+                <div class="min-w-0">
+                  <p class="font-title text-title-md text-on-surface">Fee Schedule Trigger</p>
+                  <p id="preview-fee-text" class="font-body text-body-sm text-on-surface-muted tabular-nums">AY 2026–27 Term 1 • ₹48,500</p>
+                </div>
+                <input type="checkbox" checked class="w-4 h-4 rounded text-primary focus:ring-primary border-border-strong">
+              </label>
+
+              <label class="bg-surface border border-border rounded p-3 neu-raised-sm flex items-center justify-between gap-3 cursor-pointer">
+                <div class="min-w-0">
+                  <p class="font-title text-title-md text-on-surface">RFID Card Print Queue</p>
+                  <p class="font-body text-body-sm text-on-surface-muted tabular-nums">Queue for Batch #RFID-042</p>
+                </div>
+                <input id="rfid-toggle" type="checkbox" checked class="w-4 h-4 rounded text-secondary focus:ring-secondary border-border-strong">
+              </label>
+            </div>
+
+            <div class="bg-success-container border border-border rounded px-3 py-2 flex items-center gap-2">
+              <span class="material-symbols-outlined text-on-success-container text-title-md" aria-hidden="true">verified</span>
+              <span class="font-label text-label-sm text-on-success-container">Birth Cert, Aadhaar &amp; Sibling Proof Verified</span>
+            </div>
+
+            <button id="finalize-enrollment-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary border border-primary neu-btn-primary font-label text-label-lg hover:bg-on-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">how_to_reg</span>
+              <span id="finalize-enrollment-label">Finalize Enrollment</span>
+            </button>
+          </aside>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('sidebar-toggle');
+      const sidebar = document.getElementById('sidebar-rail');
+      const toggleIcon = document.getElementById('sidebar-toggle-icon');
+      const labels = document.querySelectorAll('.sidebar-label');
+      let collapsed = false;
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', function () {
+          collapsed = !collapsed;
+          sidebar.classList.toggle('w-60', !collapsed);
+          sidebar.classList.toggle('w-20', collapsed);
+          toggleIcon.textContent = collapsed ? 'dock_to_left' : 'dock_to_right';
+          labels.forEach(function (el) { el.classList.toggle('hidden', collapsed); });
+        });
+      }
+
+      const cards = document.querySelectorAll('.applicant-card');
+      const drawerInqPill = document.getElementById('drawer-inq-pill');
+      const drawerMeta = document.getElementById('drawer-student-meta');
+      const previewStuId = document.getElementById('preview-student-id');
+      const previewRollNo = document.getElementById('preview-roll-no');
+      const previewCampus = document.getElementById('preview-campus');
+      const previewFeeText = document.getElementById('preview-fee-text');
+      const finalizeBtn = document.getElementById('finalize-enrollment-btn');
+      const finalizeLabel = document.getElementById('finalize-enrollment-label');
+      const enrolledKpi = document.getElementById('enrolled-kpi-count');
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          cards.forEach(function (c) {
+            c.classList.remove('bg-primary-container', 'border-2', 'border-primary');
+            c.classList.add('bg-surface', 'border', 'border-border');
+          });
+          card.classList.remove('bg-surface', 'border', 'border-border');
+          card.classList.add('bg-primary-container', 'border-2', 'border-primary');
+
+          drawerInqPill.textContent = card.dataset.id;
+          drawerMeta.textContent = card.dataset.name + ' \u2022 ' + card.dataset.grade;
+          previewStuId.textContent = card.dataset.stuid;
+          previewRollNo.textContent = card.dataset.roll;
+          previewCampus.textContent = card.dataset.campus;
+          previewFeeText.textContent = 'AY 2026\u201327 Term 1 \u2022 ' + card.dataset.fee;
+
+          finalizeBtn.disabled = false;
+          finalizeBtn.classList.remove('bg-success', 'border-success', 'cursor-not-allowed');
+          finalizeBtn.classList.add('bg-primary', 'border-primary');
+          finalizeLabel.textContent = 'Finalize Enrollment';
+        });
+      });
+
+      if (finalizeBtn && finalizeLabel) {
+        finalizeBtn.addEventListener('click', function () {
+          finalizeBtn.disabled = true;
+          finalizeBtn.classList.remove('bg-primary', 'border-primary');
+          finalizeBtn.classList.add('bg-success', 'border-success', 'cursor-not-allowed');
+          finalizeLabel.textContent = 'Enrolled \u2022 Master Created';
+          if (enrolledKpi) {
+            enrolledKpi.textContent = String(parseInt(enrolledKpi.textContent, 10) + 1);
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

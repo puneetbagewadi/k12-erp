@@ -1,0 +1,612 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fee Treasury &amp; TallyPrime Reconciliation — Bengaluru K-12 Trust</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#E9EEF5',
+        'surface': '#EFF3F9',
+        'surface-recessed': '#E2E8F2',
+        'surface-hover': '#F4F7FC',
+        'on-surface': '#171C21',
+        'on-surface-muted': '#42474D',
+        'on-surface-subtle': '#595F65',
+        'border': '#D6DFEC',
+        'border-strong': '#C2C7CE',
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#05297A',
+        'secondary': '#0F766E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CCFBF1',
+        'on-secondary-container': '#003733',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003916',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#532200',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .neu-raised {
+      box-shadow: -5px -5px 12px rgba(255, 255, 255, 0.85), 5px 5px 14px rgba(148, 163, 184, 0.30);
+    }
+    .neu-raised-sm {
+      box-shadow: -3px -3px 7px rgba(255, 255, 255, 0.85), 3px 3px 8px rgba(148, 163, 184, 0.28);
+    }
+    .neu-recessed {
+      box-shadow: inset 3px 3px 6px rgba(148, 163, 184, 0.32), inset -3px -3px 6px rgba(255, 255, 255, 0.80);
+    }
+    .neu-btn-primary {
+      box-shadow: -2px -2px 6px rgba(255, 255, 255, 0.65), 3px 3px 8px rgba(30, 58, 138, 0.28);
+    }
+    .neu-btn-tactile {
+      box-shadow: -3px -3px 7px rgba(255, 255, 255, 0.85), 3px 3px 8px rgba(148, 163, 184, 0.28);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Navigation Rail (240px, collapsible) -->
+    <aside id="sidebar-rail" class="w-60 shrink-0 min-h-[1024px] bg-surface border-r border-border flex flex-col justify-between p-gutter-md transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs pt-1">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0 neu-btn-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance</span>
+            </div>
+            <div class="sidebar-label min-w-0">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight">Bengaluru K-12</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Trust ERP &amp; HRMS</p>
+            </div>
+          </div>
+          <button id="sidebar-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Collapse navigation rail" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface text-on-surface-muted border border-border neu-btn-tactile hover:bg-surface-hover shrink-0">
+            <span id="sidebar-toggle-icon" class="material-symbols-outlined text-title-md">dock_to_right</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-1.5">
+          <a href="../command-overview/MultiCampusCommandOverview.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Command Overview</span>
+          </a>
+          <a href="../admissions-crm/AdmissionsCRMPipeline.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Admissions CRM</span>
+          </a>
+          <a href="../student-directory/StudentDirectoryTCClearance.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Student Directory</span>
+          </a>
+          <a href="#fees" aria-current="page" class="flex items-center gap-gutter-md px-3 py-2.5 rounded bg-surface-recessed text-primary border border-border neu-recessed transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Fee &amp; Razorpay Ledger</span>
+          </a>
+          <a href="../hrms-payroll/HRMSPayrollConsole.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Staff HRMS &amp; Payroll</span>
+          </a>
+          <a href="../timetable-substitution/TimetableSubstitution.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">event_repeat</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Substitution Grid</span>
+          </a>
+          <a href="../campus-operations/CampusOperationsSafety.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">directions_bus</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Campus Ops &amp; Safety</span>
+          </a>
+          <a href="#tally" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">sync_alt</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">TallyPrime Sync</span>
+            </span>
+            <span class="sidebar-label inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-warning-container text-on-warning-container border border-border tabular-nums font-label text-label-sm">3</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="bg-surface-recessed border border-border rounded p-gutter-sm neu-recessed flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 font-label text-label-md font-semibold">MI</div>
+        <div class="sidebar-label min-w-0">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Meenakshi Iyer</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">Trust CFO • STF-0001</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Compact Top Utility Bar -->
+      <header class="bg-surface border-b border-border px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-xs bg-surface-recessed border border-border rounded-sm px-2.5 py-1.5 neu-recessed">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">apartment</span>
+            <select aria-label="Campus or Tenant Switcher" class="bg-transparent border-0 p-0 pr-6 font-label text-label-md text-on-surface focus:ring-0 cursor-pointer">
+              <option value="trust-hq" selected>Trust HQ (All 4 Campuses)</option>
+              <option value="campus-c">Jayanagar Campus C</option>
+            </select>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-border neu-raised-sm font-label text-label-md text-primary tabular-nums">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_today</span>
+            <span>AY 2026–27</span>
+          </span>
+          <div class="flex items-center gap-gutter-xs bg-surface border border-border rounded-sm px-2.5 py-1.5 neu-raised-sm">
+            <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">admin_panel_settings</span>
+            <span class="font-label text-label-sm text-on-surface-subtle">Role:</span>
+            <select aria-label="Role Switcher" class="bg-transparent border-0 p-0 pr-6 font-label text-label-md text-on-surface focus:ring-0 cursor-pointer">
+              <option value="cfo" selected>CFO</option>
+              <option value="bursar">Bursar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-on-surface-subtle text-title-md absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search Razorpay Batch, UTR, #JRN..." class="w-72 pl-9 pr-3 py-1.5 rounded-sm bg-surface-recessed border border-border neu-recessed font-body text-body-sm text-on-surface placeholder:text-on-surface-subtle focus:outline-none focus:ring-2 focus:ring-primary">
+          </div>
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-warning-container text-on-warning-container border border-border neu-btn-tactile">
+            <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+            <span class="font-label text-label-md tabular-nums">Sync: 3 Queued</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-page-margin flex flex-col gap-section">
+
+        <!-- Page Header with TallyPrime XML Sync Status Badge -->
+        <section class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Fee Treasury, Reconciliation &amp; TallyPrime Sync</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted mt-0.5">
+              Filterable student fee ledger, Razorpay gateway webhooks, and immutable TallyPrime double-entry journals
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-success-container text-on-success-container border border-border neu-raised-sm font-label text-label-md">
+              <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+              <span>TallyPrime XML: Connected to Campus Tally Company</span>
+            </span>
+            <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-secondary text-on-secondary border border-secondary neu-btn-tactile font-label text-label-md hover:bg-on-secondary-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">sync</span>
+              <span>Pull Razorpay Settlements</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Top Summary Strip: 4 Soft-Extruded KPI Cards -->
+        <section aria-label="Fee Treasury Summary Strip" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="h-full bg-surface border border-border rounded-md p-gutter-lg neu-raised flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-label text-label-md text-on-surface-muted">Collected This Term (INR)</h2>
+              <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container border border-border font-label text-label-sm">Settled</span>
+            </header>
+            <div class="bg-surface-recessed border border-border rounded px-gutter-md py-gutter-sm neu-recessed">
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums">₹1,42,80,000</p>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-subtle tabular-nums">UTR #HDFC-RZP-99421 • 94.2% Term 2</p>
+          </article>
+
+          <article class="h-full bg-surface border border-border rounded-md p-gutter-lg neu-raised flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-label text-label-md text-on-surface-muted">Pending Dues</h2>
+              <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container border border-border font-label text-label-sm">184 Students</span>
+            </header>
+            <div class="bg-surface-recessed border border-border rounded px-gutter-md py-gutter-sm neu-recessed">
+              <p class="font-headline text-headline-lg text-on-warning-container tabular-nums">₹18,64,200</p>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-subtle tabular-nums">Auto-reminder batch scheduled 02 Jan</p>
+          </article>
+
+          <article class="h-full bg-surface border border-border rounded-md p-gutter-lg neu-raised flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-label text-label-md text-on-surface-muted">Unreconciled Webhooks</h2>
+              <span class="px-2 py-0.5 rounded-full bg-danger-container text-on-danger-container border border-border font-label text-label-sm">Action Needed</span>
+            </header>
+            <div class="bg-surface-recessed border border-border rounded px-gutter-md py-gutter-sm neu-recessed">
+              <p class="font-headline text-headline-lg text-on-danger-container tabular-nums">₹4,12,800</p>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-subtle tabular-nums">3 Razorpay/NEFT events in suspense</p>
+          </article>
+
+          <article class="h-full bg-surface border border-border rounded-md p-gutter-lg neu-raised flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-label text-label-md text-on-surface-muted">TallyPrime XML Sync</h2>
+              <span id="tally-header-pill" class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container border border-border font-label text-label-sm">Online</span>
+            </header>
+            <div class="bg-surface-recessed border border-border rounded px-gutter-md py-gutter-sm neu-recessed">
+              <p class="font-headline text-headline-lg text-primary tabular-nums">99.1%</p>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-subtle tabular-nums">Last XML push: 4m ago • 3 queued</p>
+          </article>
+        </section>
+
+        <!-- Main Split: Left 8-col Filterable Fee Ledger | Right 4-col Journal & Tally Sync Inspector -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left 8-col: Filterable Fee Ledger Table (Crisp 1px Row Dividers) -->
+          <div class="xl:col-span-8 bg-surface border border-border rounded-md neu-raised overflow-hidden">
+            <div class="px-gutter-lg py-gutter-md border-b border-border flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">Fee Ledger &amp; Razorpay Settlements</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">Click any receipt row to inspect double-entry journal lines and TallyPrime XML mapping</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter fee ledger by status">
+                <button type="button" data-filter="all" class="ledger-filter-btn px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">All (5)</button>
+                <button type="button" data-filter="settled" class="ledger-filter-btn px-2.5 py-1 rounded-full bg-surface-recessed text-on-surface-muted border border-border font-label text-label-sm hover:bg-surface-hover">Settled</button>
+                <button type="button" data-filter="suspense" class="ledger-filter-btn px-2.5 py-1 rounded-full bg-surface-recessed text-on-surface-muted border border-border font-label text-label-sm hover:bg-surface-hover">Unmapped</button>
+                <button type="button" data-filter="pending" class="ledger-filter-btn px-2.5 py-1 rounded-full bg-surface-recessed text-on-surface-muted border border-border font-label text-label-sm hover:bg-surface-hover">T+2 Transit</button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-recessed border-b border-border">
+                  <tr>
+                    <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-muted">Student ID &amp; Class</th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-md text-on-surface-muted">Fee Heads</th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-md text-on-surface-muted">Payment Mode</th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-md text-on-surface-muted">Receipt #</th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-md text-on-surface-muted text-right">Amount</th>
+                    <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-muted text-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border">
+                  <tr class="ledger-row bg-primary-container cursor-pointer" data-status="suspense" data-receipt="#RCP-2026-8841" data-jrn="#JRN-4092" data-debit="Fee Suspense A/c" data-credit="Razorpay Clearing A/c" data-amt="₹54,200" data-alert="Missing Transport Cost Center on STU-BLR-4082">
+                    <td class="px-gutter-lg py-3.5 tabular-nums">
+                      <p class="font-title text-title-md text-on-primary-container">STU-BLR-4082</p>
+                      <p class="font-label text-label-sm text-on-primary-container">Grade 8-B • Whitefield</p>
+                    </td>
+                    <td class="px-3 py-3.5">
+                      <span class="font-body text-body-sm text-on-primary-container">Tuition + Transport</span>
+                    </td>
+                    <td class="px-3 py-3.5">
+                      <span class="px-2 py-0.5 rounded bg-surface text-primary border border-border font-label text-label-sm">Razorpay UPI</span>
+                    </td>
+                    <td class="px-3 py-3.5 tabular-nums">
+                      <span class="font-label text-label-sm text-on-primary-container">#RCP-2026-8841</span>
+                    </td>
+                    <td class="px-3 py-3.5 text-right tabular-nums">
+                      <span class="font-title text-title-md text-on-primary-container">₹54,200</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 text-right">
+                      <span class="px-2 py-0.5 rounded-full bg-danger-container text-on-danger-container border border-border font-label text-label-sm whitespace-nowrap">Unmapped</span>
+                    </td>
+                  </tr>
+
+                  <tr class="ledger-row hover:bg-surface-hover cursor-pointer" data-status="settled" data-receipt="#RCP-2026-8840" data-jrn="#JRN-4091" data-debit="HDFC Trust Bank A/c" data-credit="Tuition &amp; Lab Fee A/c" data-amt="₹62,500" data-alert>
+                    <td class="px-gutter-lg py-3.5 tabular-nums">
+                      <p class="font-title text-title-md text-on-surface">STU-BLR-3190</p>
+                      <p class="font-label text-label-sm text-on-surface-subtle">Grade 10-A • Indiranagar</p>
+                    </td>
+                    <td class="px-3 py-3.5">
+                      <span class="font-body text-body-sm text-on-surface">Tuition + Lab</span>
+                    </td>
+                    <td class="px-3 py-3.5">
+                      <span class="px-2 py-0.5 rounded bg-surface-recessed text-on-surface border border-border font-label text-label-sm">Razorpay Card</span>
+                    </td>
+                    <td class="px-3 py-3.5 tabular-nums">
+                      <span class="font-label text-label-sm text-on-surface-muted">#RCP-2026-8840</span>
+                    </td>
+                    <td class="px-3 py-3.5 text-right tabular-nums">
+                      <span class="font-title text-title-md text-on-surface">₹62,500</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 text-right">
+                      <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container border border-border font-label text-label-sm whitespace-nowrap">Settled</span>
+                    </td>
+                  </tr>
+
+                  <tr class="ledger-row hover:bg-surface-hover cursor-pointer" data-status="settled" data-receipt="#RCP-2026-8837" data-jrn="#JRN-4088" data-debit="HDFC Trust Bank A/c" data-credit="Hostel &amp; Mess A/c" data-amt="₹78,000" data-alert>
+                    <td class="px-gutter-lg py-3.5 tabular-nums">
+                      <p class="font-title text-title-md text-on-surface">STU-BLR-2904</p>
+                      <p class="font-label text-label-sm text-on-surface-subtle">Grade 11-Sci • Yelahanka</p>
+                    </td>
+                    <td class="px-3 py-3.5">
+                      <span class="font-body text-body-sm text-on-surface">Tuition + Hostel</span>
+                    </td>
+                    <td class="px-3 py-3.5">
+                      <span class="px-2 py-0.5 rounded bg-surface-recessed text-on-surface border border-border font-label text-label-sm">NEFT / UTR</span>
+                    </td>
+                    <td class="px-3 py-3.5 tabular-nums">
+                      <span class="font-label text-label-sm text-on-surface-muted">#RCP-2026-8837</span>
+                    </td>
+                    <td class="px-3 py-3.5 text-right tabular-nums">
+                      <span class="font-title text-title-md text-on-surface">₹78,000</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 text-right">
+                      <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container border border-border font-label text-label-sm whitespace-nowrap">Settled</span>
+                    </td>
+                  </tr>
+
+                  <tr class="ledger-row hover:bg-surface-hover cursor-pointer" data-status="pending" data-receipt="#RCP-2026-8835" data-jrn="#JRN-4085" data-debit="Razorpay In-Transit A/c" data-credit="Term 2 Tuition A/c" data-amt="₹46,800" data-alert>
+                    <td class="px-gutter-lg py-3.5 tabular-nums">
+                      <p class="font-title text-title-md text-on-surface">STU-BLR-4412</p>
+                      <p class="font-label text-label-sm text-on-surface-subtle">Grade 5-C • Jayanagar</p>
+                    </td>
+                    <td class="px-3 py-3.5">
+                      <span class="font-body text-body-sm text-on-surface">Tuition</span>
+                    </td>
+                    <td class="px-3 py-3.5">
+                      <span class="px-2 py-0.5 rounded bg-surface-recessed text-on-surface border border-border font-label text-label-sm">Razorpay UPI</span>
+                    </td>
+                    <td class="px-3 py-3.5 tabular-nums">
+                      <span class="font-label text-label-sm text-on-surface-muted">#RCP-2026-8835</span>
+                    </td>
+                    <td class="px-3 py-3.5 text-right tabular-nums">
+                      <span class="font-title text-title-md text-on-surface">₹46,800</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 text-right">
+                      <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container border border-border font-label text-label-sm whitespace-nowrap">T+2 Transit</span>
+                    </td>
+                  </tr>
+
+                  <tr class="ledger-row hover:bg-surface-hover cursor-pointer" data-status="suspense" data-receipt="#NEFT-2026-4412" data-jrn="#JRN-4082" data-debit="Bank Unidentified A/c" data-credit="Suspense Clearing A/c" data-amt="₹48,000" data-alert="UTR NEFT-4412 missing Student ID in bank remarks">
+                    <td class="px-gutter-lg py-3.5 tabular-nums">
+                      <p class="font-title text-title-md text-on-surface">UNMATCHED-UTR</p>
+                      <p class="font-label text-label-sm text-on-surface-subtle">Grade ? • Indiranagar</p>
+                    </td>
+                    <td class="px-3 py-3.5">
+                      <span class="font-body text-body-sm text-on-surface">Tuition + Transport</span>
+                    </td>
+                    <td class="px-3 py-3.5">
+                      <span class="px-2 py-0.5 rounded bg-surface-recessed text-on-surface border border-border font-label text-label-sm">NEFT / UTR</span>
+                    </td>
+                    <td class="px-3 py-3.5 tabular-nums">
+                      <span class="font-label text-label-sm text-on-surface-muted">#NEFT-2026-4412</span>
+                    </td>
+                    <td class="px-3 py-3.5 text-right tabular-nums">
+                      <span class="font-title text-title-md text-on-surface">₹48,000</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 text-right">
+                      <span class="px-2 py-0.5 rounded-full bg-danger-container text-on-danger-container border border-border font-label text-label-sm whitespace-nowrap">Unmapped</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right 4-col: Journal & Tally Sync Inspector Drawer -->
+          <aside aria-label="Journal and Tally Sync Inspector" class="xl:col-span-4 bg-surface border border-border rounded-md p-gutter-lg neu-raised flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-2 pb-gutter-sm border-b border-border">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span id="journal-id-pill" class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container border border-border font-label text-label-sm tabular-nums">Journal #JRN-4092</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-recessed text-on-surface-muted border border-border font-label text-label-sm">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">lock</span>
+                    <span>Immutable Ledger</span>
+                  </span>
+                </div>
+                <h2 class="font-headline text-headline-md text-on-surface mt-1.5">Journal &amp; Tally Sync Inspector</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">Reversing Entry Only • <span id="inspector-receipt" class="tabular-nums">#RCP-2026-8841</span></p>
+              </div>
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">verified_user</span>
+            </header>
+
+            <!-- Unmapped-Suspense Alert Card -->
+            <div id="suspense-alert-card" class="bg-danger-container border border-border rounded p-3 flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-on-danger-container text-title-md shrink-0 mt-0.5" aria-hidden="true">error</span>
+              <div>
+                <p class="font-title text-title-md text-on-danger-container">Unmapped-Suspense Alert</p>
+                <p id="suspense-alert-text" class="font-body text-body-sm text-on-danger-container">Missing Transport Cost Center on STU-BLR-4082</p>
+              </div>
+            </div>
+
+            <!-- Double-Entry Debit / Credit Lines -->
+            <div class="bg-surface-recessed border border-border rounded p-gutter-md neu-recessed flex flex-col gap-2">
+              <p class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Double-Entry Voucher Lines</p>
+              <div class="flex items-center justify-between gap-2">
+                <span id="inspector-debit" class="font-label text-label-sm text-on-surface">Dr. Fee Suspense A/c</span>
+                <span id="inspector-debit-amt" class="font-title text-title-md text-on-surface tabular-nums">₹54,200</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span id="inspector-credit" class="font-label text-label-sm text-on-surface">Cr. Razorpay Clearing A/c</span>
+                <span id="inspector-credit-amt" class="font-title text-title-md text-on-surface tabular-nums">₹54,200</span>
+              </div>
+              <div class="pt-2 border-t border-border flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-subtle">Audit Hash</span>
+                <span class="font-label text-label-sm text-primary tabular-nums">9f4a81...c81e</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <button id="retry-tally-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary border border-primary neu-btn-primary font-label text-label-lg hover:bg-on-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">sync</span>
+                <span id="retry-tally-label">Retry Tally XML Push</span>
+              </button>
+              <button id="post-reversal-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-surface text-on-surface border border-border neu-btn-tactile font-label text-label-md hover:bg-surface-hover transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+                <span id="post-reversal-label">Post Reversing Entry</span>
+              </button>
+            </div>
+          </aside>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('sidebar-toggle');
+      const sidebar = document.getElementById('sidebar-rail');
+      const toggleIcon = document.getElementById('sidebar-toggle-icon');
+      const labels = document.querySelectorAll('.sidebar-label');
+      let collapsed = false;
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', function () {
+          collapsed = !collapsed;
+          sidebar.classList.toggle('w-60', !collapsed);
+          sidebar.classList.toggle('w-20', collapsed);
+          toggleIcon.textContent = collapsed ? 'dock_to_left' : 'dock_to_right';
+          labels.forEach(function (el) { el.classList.toggle('hidden', collapsed); });
+        });
+      }
+
+      const filterBtns = document.querySelectorAll('.ledger-filter-btn');
+      const rows = document.querySelectorAll('.ledger-row');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const f = btn.dataset.filter;
+          filterBtns.forEach(function (b) {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('bg-surface-recessed', 'text-on-surface-muted', 'border', 'border-border');
+          });
+          btn.classList.remove('bg-surface-recessed', 'text-on-surface-muted', 'border', 'border-border');
+          btn.classList.add('bg-primary', 'text-on-primary');
+
+          rows.forEach(function (row) {
+            if (f === 'all' || row.dataset.status === f) {
+              row.classList.remove('hidden');
+            } else {
+              row.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      const jrnPill = document.getElementById('journal-id-pill');
+      const inspReceipt = document.getElementById('inspector-receipt');
+      const inspDebit = document.getElementById('inspector-debit');
+      const inspDebitAmt = document.getElementById('inspector-debit-amt');
+      const inspCredit = document.getElementById('inspector-credit');
+      const inspCreditAmt = document.getElementById('inspector-credit-amt');
+      const alertCard = document.getElementById('suspense-alert-card');
+      const alertText = document.getElementById('suspense-alert-text');
+
+      rows.forEach(function (row) {
+        row.addEventListener('click', function () {
+          rows.forEach(function (r) { r.classList.remove('bg-primary-container'); });
+          row.classList.add('bg-primary-container');
+          jrnPill.textContent = 'Journal ' + row.dataset.jrn;
+          inspReceipt.textContent = row.dataset.receipt;
+          inspDebit.textContent = 'Dr. ' + row.dataset.debit;
+          inspDebitAmt.textContent = row.dataset.amt;
+          inspCredit.textContent = 'Cr. ' + row.dataset.credit;
+          inspCreditAmt.textContent = row.dataset.amt;
+          if (row.dataset.alert) {
+            alertCard.classList.remove('hidden');
+            alertText.textContent = row.dataset.alert;
+          } else {
+            alertCard.classList.add('hidden');
+          }
+        });
+      });
+
+      const retryBtn = document.getElementById('retry-tally-btn');
+      const retryLabel = document.getElementById('retry-tally-label');
+      if (retryBtn && retryLabel) {
+        retryBtn.addEventListener('click', function () {
+          retryBtn.disabled = true;
+          retryBtn.classList.remove('bg-primary', 'border-primary');
+          retryBtn.classList.add('bg-success', 'border-success', 'cursor-not-allowed');
+          retryLabel.textContent = 'Tally XML Pushed';
+          if (alertCard) { alertCard.classList.add('hidden'); }
+        });
+      }
+
+      const postBtn = document.getElementById('post-reversal-btn');
+      const postLabel = document.getElementById('post-reversal-label');
+      if (postBtn && postLabel && jrnPill) {
+        postBtn.addEventListener('click', function () {
+          jrnPill.classList.remove('bg-primary-container', 'text-on-primary-container');
+          jrnPill.classList.add('bg-success-container', 'text-on-success-container');
+          jrnPill.textContent = 'Reversal Posted';
+          postLabel.textContent = 'Reversing Entry Posted';
+          postBtn.disabled = true;
+          postBtn.classList.add('cursor-not-allowed', 'opacity-75');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

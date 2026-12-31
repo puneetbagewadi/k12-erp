@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parent Home &amp; Live Bus Tracking — Bengaluru K-12 Trust</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#E9EEF5',
+        'surface': '#EFF3F9',
+        'surface-recessed': '#E2E8F2',
+        'surface-hover': '#F4F7FC',
+        'on-surface': '#171C21',
+        'on-surface-muted': '#42474D',
+        'on-surface-subtle': '#595F65',
+        'border': '#D6DFEC',
+        'border-strong': '#C2C7CE',
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#05297A',
+        'secondary': '#0F766E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CCFBF1',
+        'on-secondary-container': '#003733',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003916',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#532200',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .neu-raised {
+      box-shadow: -4px -4px 10px rgba(255, 255, 255, 0.85), 4px 4px 10px rgba(148, 163, 184, 0.30);
+    }
+    .neu-recessed {
+      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.32), inset -2px -2px 5px rgba(255, 255, 255, 0.80);
+    }
+    .neu-btn-tactile {
+      box-shadow: -2px -2px 6px rgba(255, 255, 255, 0.85), 2px 2px 6px rgba(148, 163, 184, 0.28);
+    }
+    .neu-btn-tactile:active:not(:disabled) {
+      box-shadow: inset 2px 2px 4px rgba(148, 163, 184, 0.35), inset -2px -2px 4px rgba(255, 255, 255, 0.8);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-canvas flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar: Child Switcher Pill & Announcement Bell -->
+    <header class="bg-surface border-b border-border px-3.5 py-2.5 flex items-center justify-between gap-2 sticky top-0 z-20">
+      <button id="child-switcher-btn" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-recessed border border-border neu-recessed min-w-0">
+        <span id="child-avatar" class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 font-label text-label-sm">AD</span>
+        <span id="child-name-pill" class="font-title text-title-md text-on-surface truncate">Aarav D. • 8-B</span>
+        <span class="material-symbols-outlined text-body-md text-on-surface-muted shrink-0" aria-hidden="true">swap_horiz</span>
+      </button>
+
+      <button id="bell-btn" type="button" aria-label="School Announcements" class="relative w-9 h-9 rounded-full bg-surface border border-border neu-btn-tactile flex items-center justify-center shrink-0 text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+        <span class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-danger text-on-danger font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-3.5 py-3.5 flex flex-col gap-3.5">
+
+      <!-- 1. Real-Time Safety & Attendance Hero Card -->
+      <section aria-label="Real-Time Safety and Attendance" class="bg-surface border border-border rounded-md p-3.5 neu-raised flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Campus Safety &amp; Attendance</p>
+            <h1 id="hero-student-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Aarav Deshmukh • Campus A</h1>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container border border-border font-label text-label-sm whitespace-nowrap shrink-0">
+            Safe on Campus
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-success-container text-on-success-container border border-border font-label text-label-sm tabular-nums">
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">badge</span>
+            <span id="rfid-checkin-text" class="truncate">Checked in at Main Gate • 08:12 AM via RFID</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 bg-surface-recessed border border-border rounded px-2.5 py-1.5 neu-recessed">
+            <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-success-container">
+              <span class="w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+              Morning Roll Call Present
+            </span>
+            <span id="student-id-text" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">STU-BLR-4082</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Live School Bus Telemetry Card -->
+      <section aria-label="Live School Bus Telemetry" class="bg-surface border border-border rounded-md p-3.5 neu-raised flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-success animate-pulse shrink-0" aria-hidden="true"></span>
+            <p id="bus-telemetry-text" data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Bus RT-04 is 400m away (ETA 2 mins)</p>
+          </div>
+          <button id="call-driver-btn" type="button" aria-label="Contact Bus Driver" class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container border border-border neu-btn-tactile flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+          </button>
+        </div>
+
+        <!-- Mini Route Progress Bar -->
+        <div class="flex flex-col gap-1">
+          <div class="w-full h-2.5 rounded-full bg-surface-recessed border border-border overflow-hidden">
+            <div class="h-full bg-secondary rounded-full" style="width: 78%;"></div>
+          </div>
+          <div class="flex items-center justify-between font-label text-label-sm text-on-surface-subtle tabular-nums">
+            <span>Indiranagar Gate</span>
+            <span class="text-secondary">HAL 2nd Stage</span>
+            <span>Home Stop</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Today's Homework & PTM Strip -->
+      <section aria-label="Today&#39;s Homework and PTM" class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Today’s Homework &amp; PTM</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle tabular-nums">2 Tasks</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <article class="bg-surface border border-border rounded p-3 neu-raised flex flex-col gap-1">
+            <span class="self-start px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Maths</span>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface mt-0.5">Ex 6.3 Identities</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">Due Tomorrow</p>
+          </article>
+
+          <article class="bg-surface border border-border rounded p-3 neu-raised flex flex-col gap-1">
+            <span class="self-start px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Science</span>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface mt-0.5">Optics Lab Sheet</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">Due Fri 02 Jan</p>
+          </article>
+        </div>
+
+        <!-- Upcoming PTM Slot Booking Card -->
+        <article class="bg-surface border border-border rounded-md p-3 neu-raised flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Term 1 PTM • Sat 16 Jan</p>
+            <p id="ptm-slot-sub" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums truncate">10:30 AM • Room 204 (Karthik M.)</p>
+          </div>
+          <button id="book-ptm-btn" type="button" class="px-3 py-1.5 rounded-sm bg-primary text-on-primary border border-primary neu-btn-tactile font-label text-label-sm whitespace-nowrap shrink-0 hover:bg-on-primary-container transition-colors duration-state-change">
+            Book Slot
+          </button>
+        </article>
+      </section>
+
+      <!-- Announcement Drawer Pill (Toggled by Bell) -->
+      <section id="notices" aria-label="School Notice" class="bg-surface-recessed border border-border rounded p-3 neu-recessed flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Annual Science Expo • 18 Jan</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle truncate">Parent entry passes open at 09:00 AM</p>
+        </div>
+        <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container border border-border font-label text-label-sm whitespace-nowrap shrink-0">Notice</span>
+      </section>
+
+    </main>
+
+    <!-- Bottom 4-Tab Bar: Home, Academics, Fees, Notices -->
+    <nav aria-label="Parent Mobile Navigation" class="bg-surface border-t border-border px-3 py-2 grid grid-cols-4 gap-1.5 sticky bottom-0 z-20">
+      <a href="#home" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded bg-surface-recessed text-primary border border-border neu-recessed">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../mobile-parent-academics/ParentAcademicsRequests.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded text-on-surface-muted hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Academics</span>
+      </a>
+      <a href="../mobile-parent-fees/ParentFeeLedger.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded text-on-surface-muted hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Fees</span>
+      </a>
+      <a href="../mobile-parent-notices/ParentNoticesCirculars.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded text-on-surface-muted hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Notices</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const switcherBtn = document.getElementById('child-switcher-btn');
+      const avatar = document.getElementById('child-avatar');
+      const pill = document.getElementById('child-name-pill');
+      const heroTitle = document.getElementById('hero-student-title');
+      const rfidText = document.getElementById('rfid-checkin-text');
+      const idText = document.getElementById('student-id-text');
+      let isAarav = true;
+
+      if (switcherBtn && avatar && pill && heroTitle && rfidText && idText) {
+        switcherBtn.addEventListener('click', function () {
+          isAarav = !isAarav;
+          if (isAarav) {
+            avatar.textContent = 'AD';
+            pill.textContent = 'Aarav D. • 8-B';
+            heroTitle.textContent = 'Aarav Deshmukh • Campus A';
+            rfidText.textContent = 'Checked in at Main Gate • 08:12 AM via RFID';
+            idText.textContent = 'STU-BLR-4082';
+          } else {
+            avatar.textContent = 'MD';
+            pill.textContent = 'Meera D. • 4-A';
+            heroTitle.textContent = 'Meera Deshmukh • Campus A';
+            rfidText.textContent = 'Checked in at Junior Wing • 08:15 AM via RFID';
+            idText.textContent = 'STU-BLR-5190';
+          }
+        });
+      }
+
+      const bookPtmBtn = document.getElementById('book-ptm-btn');
+      const ptmSub = document.getElementById('ptm-slot-sub');
+      if (bookPtmBtn && ptmSub) {
+        bookPtmBtn.addEventListener('click', function () {
+          bookPtmBtn.textContent = 'Booked';
+          bookPtmBtn.disabled = true;
+          bookPtmBtn.classList.remove('bg-primary', 'border-primary');
+          bookPtmBtn.classList.add('bg-success', 'border-success', 'cursor-not-allowed');
+          ptmSub.textContent = 'Confirmed 10:30 AM • Room 204';
+        });
+      }
+
+      const callBtn = document.getElementById('call-driver-btn');
+      const busText = document.getElementById('bus-telemetry-text');
+      if (callBtn && busText) {
+        callBtn.addEventListener('click', function () {
+          busText.textContent = 'Driver Ramesh K. • +91 98450 22190';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
