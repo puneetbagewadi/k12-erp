@@ -4,9 +4,12 @@ import {
   EnrollInquiryResponseSchema,
   FeeReceiptRowSchema,
   FeeSummarySchema,
+  LeaveRequestItemSchema,
+  PayrollRunDetailSchema,
   ReceiptInspectorResponseSchema,
   ReverseJournalResponseSchema,
   ShellContextSchema,
+  StaffDirectoryItemSchema,
   Student360DetailSchema,
   StudentsDirectoryResponseSchema,
   TcWaiverApprovalSchema,
@@ -19,12 +22,17 @@ import {
   type FeeReceiptRow,
   type FeeSummary,
   type IssueTcInput,
+  type LeaveRequestItem,
+  type LockPayrollInput,
+  type PayrollRunDetail,
   type ReceiptInspectorResponse,
   type RequestTcWaiverInput,
   type ReverseJournalInput,
   type ReverseJournalResponse,
+  type ReviewLeaveInput,
   type SettlementStatus,
   type ShellContext,
+  type StaffDirectoryItem,
   type Student360Detail,
   type StudentsDirectoryResponse,
   type TcWaiverApproval,
@@ -263,5 +271,85 @@ export function reevaluateSuspenseWebhook(
 ): Promise<{ status: string; message: string }> {
   return apiFetch(`/v1/fees/webhooks/${webhookId}/reevaluate`, ReevaluateResultParser, ctx, {
     method: 'POST',
+  });
+}
+
+const StaffListParser: Parser<{ items: StaffDirectoryItem[] }> = {
+  parse: (raw: unknown) => {
+    const obj = raw as { items?: unknown[] };
+    return { items: StaffDirectoryItemSchema.array().parse(obj?.items ?? []) };
+  },
+};
+
+const LeavesListParser: Parser<{ items: LeaveRequestItem[] }> = {
+  parse: (raw: unknown) => {
+    const obj = raw as { items?: unknown[] };
+    return { items: LeaveRequestItemSchema.array().parse(obj?.items ?? []) };
+  },
+};
+
+const PayrollCurrentParser: Parser<{ run: PayrollRunDetail | null }> = {
+  parse: (raw: unknown) => {
+    const obj = raw as { run?: unknown };
+    return { run: obj?.run ? PayrollRunDetailSchema.parse(obj.run) : null };
+  },
+};
+
+const LeaveReviewResultParser: Parser<{ status: string; routedToAdjustmentQueue: boolean }> = {
+  parse: (raw: unknown) => raw as { status: string; routedToAdjustmentQueue: boolean },
+};
+
+const PayrollCalcResultParser: Parser<{ status: 'CALCULATED'; staffCount: number }> = {
+  parse: (raw: unknown) => raw as { status: 'CALCULATED'; staffCount: number },
+};
+
+const PayrollLockResultParser: Parser<{ status: 'LOCKED'; lockedAt: string }> = {
+  parse: (raw: unknown) => raw as { status: 'LOCKED'; lockedAt: string },
+};
+
+export function fetchHrmsStaff(ctx: ApiAuthContext): Promise<{ items: StaffDirectoryItem[] }> {
+  return apiFetch('/v1/hrms/staff', StaffListParser, ctx);
+}
+
+export function fetchHrmsLeaves(
+  ctx: ApiAuthContext,
+  status?: 'PENDING' | 'APPROVED' | 'REJECTED',
+): Promise<{ items: LeaveRequestItem[] }> {
+  const qs = status ? `?status=${status}` : '';
+  return apiFetch(`/v1/hrms/leaves${qs}`, LeavesListParser, ctx);
+}
+
+export function reviewHrmsLeave(
+  ctx: ApiAuthContext,
+  leaveId: string,
+  input: ReviewLeaveInput,
+): Promise<{ status: string; routedToAdjustmentQueue: boolean }> {
+  return apiFetch(`/v1/hrms/leaves/${leaveId}/review`, LeaveReviewResultParser, ctx, {
+    method: 'POST',
+    body: JSON.stringify(input),
+  });
+}
+
+export function fetchCurrentPayrollRun(ctx: ApiAuthContext): Promise<{ run: PayrollRunDetail | null }> {
+  return apiFetch('/v1/hrms/payroll/current', PayrollCurrentParser, ctx);
+}
+
+export function calculatePayrollRun(
+  ctx: ApiAuthContext,
+  runId: string,
+): Promise<{ status: 'CALCULATED'; staffCount: number }> {
+  return apiFetch(`/v1/hrms/payroll/runs/${runId}/calculate`, PayrollCalcResultParser, ctx, {
+    method: 'POST',
+  });
+}
+
+export function lockPayrollRun(
+  ctx: ApiAuthContext,
+  runId: string,
+  input: LockPayrollInput,
+): Promise<{ status: 'LOCKED'; lockedAt: string }> {
+  return apiFetch(`/v1/hrms/payroll/runs/${runId}/lock`, PayrollLockResultParser, ctx, {
+    method: 'POST',
+    body: JSON.stringify(input),
   });
 }

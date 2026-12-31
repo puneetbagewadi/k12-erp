@@ -35,9 +35,9 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Admissions CRM', href: '/admissions', icon: UserPlus, enabled: true },
   { label: 'Student Directory', href: '/students', icon: GraduationCap, enabled: true },
   { label: 'Fee & Razorpay Ledger', href: '/fees', icon: CreditCard, enabled: true },
-  { label: 'Staff HRMS & Payroll', icon: IdCard, enabled: false, phaseBadge: 'Phase 1 Next' },
-  { label: 'Substitution Grid', icon: Repeat2, enabled: false, phaseBadge: 'Phase 1 Next' },
-  { label: 'Campus Ops & Safety', icon: Bus, enabled: false, phaseBadge: 'Phase 1 Next' },
+  { label: 'Staff HRMS & Payroll', href: '/hrms', icon: IdCard, enabled: true },
+  { label: 'Substitution Grid', icon: Repeat2, enabled: false, phaseBadge: 'Phase 2/3' },
+  { label: 'Campus Ops & Safety', icon: Bus, enabled: false, phaseBadge: 'Phase 2/3' },
   { label: 'TallyPrime Sync', icon: RefreshCw, enabled: false, phaseBadge: 'Phase 2/3' },
 ];
 

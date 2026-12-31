@@ -8,6 +8,8 @@ import { AdmissionsController } from './admissions/admissions.controller';
 import { StudentsController } from './students/students.controller';
 import { FeesController } from './fees/fees.controller';
 import { RazorpayWebhookController } from './fees/razorpay-webhook.controller';
+import { AttendanceController } from './attendance/attendance.controller';
+import { HrmsController } from './hrms/hrms.controller';
 
 @Module({
   controllers: [
@@ -17,6 +19,8 @@ import { RazorpayWebhookController } from './fees/razorpay-webhook.controller';
     StudentsController,
     FeesController,
     RazorpayWebhookController,
+    AttendanceController,
+    HrmsController,
   ],
   providers: [DatabaseService, AuditService, TenantContextGuard],
 })

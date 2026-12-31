@@ -2,5 +2,31 @@
   "name": "@k12-erp/mobile",
   "version": "0.1.0",
   "private": true,
-  "description": "Expo / PWA Teacher & Parent Companion (390px)."
+  "scripts": {
+    "dev": "next dev -p 3001",
+    "build": "next build",
+    "start": "next start -p 3001",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src --ext .ts,.tsx --max-warnings 0",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/offline-queue.spec.js"
+  },
+  "dependencies": {
+    "@k12-erp/contracts": "workspace:*",
+    "@k12-erp/design-tokens": "workspace:*",
+    "lucide-react": "^0.468.0",
+    "next": "14.2.21",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.17",
+    "@types/react-dom": "^18.3.5",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "14.2.21",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2"
+  }
 }

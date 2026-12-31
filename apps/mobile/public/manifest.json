@@ -1,0 +1,10 @@
+{
+  "name": "Bengaluru K-12 Teacher Companion",
+  "short_name": "K12 Teacher",
+  "description": "Offline-capable daily roll call & companion app (390px PWA)",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#E9EEF5",
+  "theme_color": "#1E3A8A",
+  "orientation": "portrait"
+}
